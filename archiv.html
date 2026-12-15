@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="de-CH"><head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haus-Auswahl · Sardinien 2027</title>
+<link rel="icon" href="logo.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0f6fc0" id="tc">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#1f2a33;--mute:#62707c;--acc:#0e6e8c;--ok:#2e7d4f;--warn:#b36b00;--line:#e4ded5}
+
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:24px 16px 8px;max-width:960px;margin:auto}h1{margin:0 0 4px;font-size:1.6rem}
+.sub{color:var(--mute);margin:0}
+.hello{font-size:clamp(1.5rem,5vw,2.3rem);font-weight:700;margin:6px 0 10px;line-height:1.2}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.facts span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.9rem}
+.note{background:var(--card);border-left:4px solid var(--warn);padding:10px 14px;border-radius:8px;font-size:.92rem;margin:8px 0}
+.bar{position:sticky;top:0;background:var(--bg);padding:10px 16px;z-index:2;border-bottom:1px solid var(--line)}
+.bar .in{max-width:960px;margin:auto;display:flex;gap:8px;flex-wrap:wrap}
+select,button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+main{max-width:960px;margin:auto;padding:12px 16px 40px;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.c img,.ph{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:var(--line)}
+.ph{display:flex;align-items:center;justify-content:center;color:var(--mute)}
+.b{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.t{display:flex;justify-content:space-between;gap:8px;align-items:start}.t h2{font-size:1.1rem;margin:0}
+.fav{border:none;background:none;font-size:1.4rem;padding:0;cursor:pointer;line-height:1}
+.loc{color:var(--mute);font-size:.9rem}
+.price{font-size:1.25rem;font-weight:700}.pp{color:var(--mute);font-size:.88rem;font-weight:400}
+.meter{height:6px;background:var(--line);border-radius:4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ok)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:.8rem;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.go{margin-top:auto;display:block;text-align:center;background:var(--acc);color:#fff;text-decoration:none;padding:10px;border-radius:8px;font-weight:600}
+
+footer{max-width:960px;margin:auto;padding:0 16px 32px;color:var(--mute);font-size:.85rem}
+#map{height:360px;border-radius:12px;border:1px solid var(--line);margin:14px 0 4px;z-index:0}
+.maphint{color:var(--mute);font-size:.85rem;margin:0 0 8px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:.85rem;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);flex:none}
+.num.top{background:var(--ok)}.num.over{background:var(--warn)}
+#legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;margin:0 0 14px}
+#legend a{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;line-height:1.25}
+#legend small{color:var(--mute)}.lst{font-size:.8rem;color:#9a7400;font-weight:600}#legend .lp{margin-left:auto;font-weight:700;white-space:nowrap}
+.go.wa{background:#1f8f4e;margin-top:8px}
+
+.vote{background:var(--card);border:1px solid var(--line);border-left:4px solid #e0a800;border-radius:12px;padding:12px 14px;margin:10px 0;transition:box-shadow .3s}
+.vote.ask{box-shadow:0 0 0 3px #e0a800}
+.vote h2{margin:0 0 6px;font-size:1.15rem}.who{margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pp-b{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;cursor:pointer}
+.pp-b.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.vh{color:var(--mute);font-size:.85rem;margin:4px 0}
+#rank ol{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+#rank a{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;line-height:1.25}
+#rank small{color:var(--mute)}.rs{white-space:nowrap}.rw{margin-left:auto;text-align:right;font-size:.85rem;color:var(--mute)}
+.stars{font-size:.9rem;font-weight:600;color:#9a7400;margin:2px 0 4px}
+
+.ac{font-size:.9rem;margin:4px 0;padding:4px 8px;border-radius:8px;background:#e7f3fb;color:#0b5577}
+.ac-gebuehr{background:#fff3e0;color:#8a4b00}.ac-unklar{background:#f1f1f1;color:#555}
+
+.rt{font-size:.9rem;margin:4px 0}.warn{font-size:.9rem;margin:4px 0;padding:4px 8px;border-radius:8px;background:#fdecea;color:#a12622}
+
+.new{display:inline-block;background:#d9480f;color:#fff;font-size:.7rem;font-weight:700;padding:2px 6px;border-radius:6px;vertical-align:middle;letter-spacing:.02em}
+.pin{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:2px 6px;font-weight:700;font-size:.78rem;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.pin.top{background:var(--ok)}.pin.over{background:var(--warn)}
+.leaflet-tooltip.pin:before{display:none}
+.pop b{font-size:1rem}.popimg{display:block;width:220px;max-width:100%;height:110px;object-fit:cover;border-radius:8px;margin:0 0 6px}.pop a{display:inline-block;margin-top:6px;margin-right:10px;font-weight:600}
+article.c{scroll-margin-top:120px}
+article.c.hi{outline:3px solid var(--acc);outline-offset:2px}
+#anreise{max-width:960px;margin:0 auto 24px;padding:0 16px;scroll-margin-top:70px}
+#anreise h2{font-size:1.4rem;margin:8px 0 4px}#anreise h3{font-size:1.1rem;margin:18px 0 6px}
+.tg{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.tc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.tc.rec{border:2px solid var(--ok)}.tc .t h4{margin:0;font-size:1rem}.tl{font-size:.92rem}.tl b{display:inline-block;min-width:34px}
+.badge{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--ok);color:#fff;align-self:flex-start}
+.badge.alt{background:var(--mute)}.tc .go{margin-top:8px}.tsum{font-weight:700;font-size:1.05rem;margin:10px 0 0}
+.brand{display:flex;align-items:center;gap:14px}.brand img{width:clamp(76px,22vw,110px);height:auto;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.18))}
+.pv{background:#d9480f;color:#fff;text-align:center;font-size:.85rem;font-weight:600;padding:6px 10px}
+.tc{scroll-margin-top:16px}.tc.hi{outline:3px solid var(--acc);outline-offset:2px}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:flex;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(0,0,0,.08);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:10px;color:var(--mute);text-decoration:none;font-size:.75rem;font-weight:600}
+.bnav a span{font-size:1.35rem;line-height:1.1}.bnav a.on{color:var(--acc);background:var(--bg)}
+
+/* ================= Design 2 ================= */
+html{--sh:0 1px 2px rgba(16,24,40,.04),0 12px 32px -8px rgba(16,24,40,.14);--sh2:0 24px 48px -12px rgba(16,24,40,.25);--gold:#a07800;--glass:rgba(255,255,255,.62);--glassb:rgba(255,255,255,.5);
+ --acbg:#e8f3f9;--acink:#0b5577;--acgb:#fff3e0;--acgi:#8a4b00;--acub:#f1f1f1;--acui:#555;--wrb:#fdecea;--wri:#a12622;--goink:#fff;--wa:#1f8f4e;--r:22px;scroll-behavior:smooth}
+html[data-tod=morgen]{--bg:#faf6ef;--card:#fff;--ink:#1b2a33;--mute:#66747d;--acc:#1b84a6;--ok:#2e8a57;--warn:#c0730a;--line:#ece3d4;--tint:#f3e6d3}
+html[data-tod=mittag]{--bg:#f4f8fa;--card:#fff;--ink:#0e2230;--mute:#587280;--acc:#0063a3;--ok:#1f7a4a;--warn:#b36b00;--line:#dce8ef;--tint:#e3eff6}
+html[data-tod=abend]{--bg:#fbf3ee;--card:#fff;--ink:#2a1c2a;--mute:#7a6372;--acc:#c94f3a;--ok:#2e7d4f;--warn:#b35a00;--line:#f0dcd0;--tint:#f6e1d6}
+html[data-tod=nacht]{--bg:#0b1120;--card:#141c2e;--ink:#e9eef7;--mute:#9ba8bf;--acc:#86c8ff;--ok:#6fcf97;--warn:#f2b45a;--line:#243049;--tint:#111a2c;
+ --sh:0 1px 2px rgba(0,0,0,.3),0 12px 32px -8px rgba(0,0,0,.6);--glass:rgba(20,28,46,.62);--glassb:rgba(255,255,255,.12);--gold:#e8c35a;
+ --acbg:#12303d;--acink:#9fd3ee;--acgb:#3a2a10;--acgi:#f3c07a;--acub:#2a2a2a;--acui:#bbb;--wrb:#3d1714;--wri:#f4a49d;--goink:#0b1a20;--wa:#4cc47f}
+body{font:16px/1.6 Manrope,-apple-system,system-ui,sans-serif;letter-spacing:.005em;transition:background-color 1.6s ease,color 1.6s ease;padding-bottom:calc(96px + env(safe-area-inset-bottom));overflow-x:hidden}
+h1,h2,.hello,.sec,.t h2,#anreise h3,.vote h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.005em}
+/* ---- Hero ---- */
+.hero{position:relative;min-height:min(92svh,860px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:-4% 0 0 0;background-size:cover;background-position:center 60%;z-index:-3;transform:scale(1.06);animation:kb 26s ease-in-out infinite alternate;transition:filter 1.6s}
+@keyframes kb{to{transform:scale(1.14) translate(-1.5%,-1%)}}
+html[data-tod=morgen] .hero-bg{filter:saturate(1.05) brightness(1.06)}
+html[data-tod=abend] .hero-bg{filter:sepia(.25) saturate(1.25) brightness(.92)}
+html[data-tod=nacht] .hero-bg{filter:brightness(.42) saturate(.55) hue-rotate(10deg)}
+.ov{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity 1.6s ease}
+.ov-morgen{background:linear-gradient(180deg,rgba(255,196,150,.55) 0%,rgba(255,226,190,.12) 30%,rgba(25,55,75,.35) 62%,rgba(20,40,55,.55) 82%,var(--bg) 100%)}
+.ov-mittag{background:linear-gradient(180deg,rgba(0,96,180,.55) 0%,rgba(0,120,200,.12) 32%,rgba(0,40,80,.35) 62%,rgba(0,30,60,.55) 82%,var(--bg) 100%)}
+.ov-abend{background:linear-gradient(180deg,rgba(58,30,104,.82) 0%,rgba(170,60,110,.5) 30%,rgba(236,120,80,.35) 58%,rgba(60,25,50,.55) 82%,var(--bg) 100%)}
+.ov-nacht{background:linear-gradient(180deg,rgba(3,6,16,.85) 0%,rgba(8,16,38,.55) 45%,rgba(5,10,24,.7) 80%,var(--bg) 100%)}
+html[data-tod=morgen] .ov-morgen,html[data-tod=mittag] .ov-mittag,html[data-tod=abend] .ov-abend,html[data-tod=nacht] .ov-nacht{opacity:1}
+.hero-st{position:absolute;inset:0 0 40% 0;z-index:-1;opacity:0;transition:opacity 1.6s;background-image:radial-gradient(1.6px 1.6px at 12% 18%,#fff 50%,transparent),radial-gradient(1px 1px at 28% 42%,#fff 50%,transparent),radial-gradient(1.6px 1.6px at 44% 12%,#fff 50%,transparent),radial-gradient(1px 1px at 58% 33%,#fff 50%,transparent),radial-gradient(2px 2px at 66% 8%,#fff 50%,transparent),radial-gradient(1px 1px at 90% 44%,#fff 50%,transparent),radial-gradient(1.4px 1.4px at 8% 58%,#fff 50%,transparent),radial-gradient(1px 1px at 35% 66%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 78% 22%,#fff 50%,transparent),radial-gradient(1px 1px at 84% 64%,#fff 50%,transparent),radial-gradient(1px 1px at 20% 30%,#fff 50%,transparent)}
+.hero-st.b{background-position:23px 31px}
+html[data-tod=nacht] .hero-st{opacity:.9}html[data-tod=nacht] .hero-st.b{animation:tw 3.2s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.2}to{opacity:1}}
+.hero-in{width:100%;max-width:1680px;margin:0 auto;padding:clamp(80px,14vh,140px) clamp(20px,5vw,72px) clamp(56px,10vh,110px);text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.tod{display:inline-flex;gap:6px;align-items:center;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:6px 14px;border-radius:999px;margin:0 0 22px;text-shadow:none}
+.brand img{width:clamp(64px,9vw,96px);height:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.35));margin-bottom:14px}
+.hello{font-style:italic;font-weight:500;font-size:clamp(1.5rem,3.6vw,2.4rem);margin:0;opacity:.95}
+.hero h1{font-size:clamp(2.7rem,8.5vw,6.2rem);line-height:.98;margin:.05em 0 .25em;font-weight:600}
+.hero h1 span{font-style:italic;font-weight:500;opacity:.9}
+.hero .sub{color:rgba(255,255,255,.9);font-size:clamp(1rem,1.6vw,1.2rem);max-width:640px;margin:0 0 18px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.hero .facts span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;padding:6px 14px;font-size:.88rem;text-shadow:none}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.98rem;transition:transform .25s,box-shadow .25s,background-color 1.6s;text-shadow:none}
+.btn.pri{background:#fff;color:#0e2230;box-shadow:0 10px 30px -8px rgba(0,0,0,.45)}
+.btn.gl{color:#fff;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn:hover{transform:translateY(-2px)}
+.cue{position:absolute;left:50%;bottom:22px;width:26px;height:42px;margin-left:-13px;border:2px solid rgba(255,255,255,.7);border-radius:14px}
+.cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@media (max-width:640px){.cue{display:none}.hero{min-height:88svh}.cta .btn{flex:1 1 auto}}
+/* ---- Page ---- */
+.page{max-width:1680px;margin:0 auto;padding:0 clamp(16px,4vw,56px)}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:0 0 4px;transition:color 1.6s}
+.sec{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.05;margin:0 0 14px}
+section.intro{display:grid;gap:22px;margin:clamp(36px,6vw,72px) 0}
+@media (min-width:1000px){section.intro{grid-template-columns:1.1fr 1fr;align-items:start}}
+.notes{display:grid;gap:16px}
+.note{border:none;border-left:3px solid var(--warn);background:var(--card);border-radius:18px;padding:18px 20px;box-shadow:var(--sh);font-size:.96rem;margin:0;transition:background-color 1.6s}
+.vote{border:none;background:var(--card);border-radius:var(--r);padding:22px 22px 18px;box-shadow:var(--sh);margin:0;position:relative;overflow:hidden;transition:background-color 1.6s}
+.vote:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#e0a800,var(--acc))}
+.vote h2{font-size:1.9rem;margin:0 0 8px}
+.pp-b{border:1px solid var(--line);background:var(--bg);padding:8px 16px;font-weight:600;transition:all .25s}
+.pp-b.on{background:var(--acc);border-color:var(--acc);color:#fff}
+html[data-tod=nacht] .pp-b.on{color:#0b1a20}
+#rank a,#legend a{border:none;background:var(--card);box-shadow:var(--sh);border-radius:16px;transition:transform .25s,box-shadow .25s,background-color 1.6s}
+#rank a:hover,#legend a:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.overview{margin:0 0 clamp(36px,6vw,72px)}
+#legend{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.maphint{color:var(--mute);margin:0 0 14px}
+.wrap{scroll-margin-top:0}
+.bar{position:sticky;top:0;z-index:20;margin:0 calc(-1*clamp(16px,4vw,56px)) 18px;padding:10px 0;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);transition:background-color 1.6s}
+.bar .in{max-width:1680px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 clamp(16px,4vw,56px)}.bar .in::-webkit-scrollbar{display:none}
+.bar select,.bar button{flex:none;border-radius:999px;padding:9px 14px;font-size:.9rem;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.split{display:grid;gap:24px}
+#map{height:360px;border-radius:var(--r);border:none;box-shadow:var(--sh);margin:0}
+@media (min-width:1100px){.split{grid-template-columns:minmax(360px,36%) 1fr;align-items:start}.mapcol{position:sticky;top:76px}#map{height:calc(100vh - 110px)}}
+main{max-width:none;margin:0;min-width:0;padding:0;display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+/* ---- Cards ---- */
+.c{border:none;border-radius:var(--r);background:var(--card);box-shadow:var(--sh);overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,background-color 1.6s}
+.c:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.media{position:relative;overflow:hidden}
+.c .media img,.c .media .ph{aspect-ratio:4/3;width:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.c:hover .media img{transform:scale(1.05)}
+.media:after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.45));pointer-events:none}
+.plq{position:absolute;left:14px;bottom:14px;z-index:1;display:flex;flex-direction:column;line-height:1.1;color:#fff;font-weight:700;font-size:1.25rem;background:rgba(15,20,30,.38);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:8px 14px;border-radius:14px}
+.plq small{font-size:.7rem;font-weight:600;opacity:.85;letter-spacing:.06em;text-transform:uppercase}
+.media .fav{position:absolute;top:12px;right:12px;z-index:1;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:1.3rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.2);transition:transform .2s}
+.media .fav:active{transform:scale(.9)}
+.topb{position:absolute;top:14px;left:14px;z-index:1;background:linear-gradient(135deg,#f6d365,#e0a800);color:#3b2a00;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.b{padding:18px 20px 20px;gap:8px}
+.t h2{font-size:1.6rem;line-height:1.1}
+.price{font-size:1.05rem;font-weight:600}.price .pp{font-weight:500}
+.tags span{border:none;background:var(--tint);border-radius:999px;padding:4px 10px;transition:background-color 1.6s}
+.meter{height:5px}.go{border-radius:999px;padding:13px;color:var(--goink);font-weight:700;transition:filter .2s,background-color 1.6s}.go:active{filter:brightness(.9)}
+.go.wa{background:transparent;color:var(--wa);border:1.5px solid var(--wa);margin-top:8px}
+.stars,.lst{color:var(--gold)}
+.ac{background:var(--acbg);color:var(--acink);border-radius:12px}.ac-gebuehr{background:var(--acgb);color:var(--acgi)}.ac-unklar{background:var(--acub);color:var(--acui)}
+.warn{background:var(--wrb);color:var(--wri);border-radius:12px}
+article.c.hi{outline:3px solid var(--acc);outline-offset:3px}
+/* ---- Anreise ---- */
+#anreise{max-width:none;padding:0;margin:clamp(48px,8vw,96px) 0 32px}
+#anreise h3{font-size:1.8rem;margin:28px 0 12px}
+.tg{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.tc{border:none;border-radius:var(--r);box-shadow:var(--sh);padding:20px;transition:transform .3s,box-shadow .3s,background-color 1.6s}
+.tc:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.tc.rec{box-shadow:0 0 0 2px var(--ok),var(--sh)}
+footer{max-width:none;padding:0 0 32px}
+/* ---- Glass nav ---- */
+.bnav{left:50%;right:auto;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 24px));border-radius:24px;border:1px solid var(--glassb);background:var(--glass);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:0 16px 40px -12px rgba(0,0,0,.35);padding:6px;transition:background-color 1.6s}
+.bnav a{border-radius:18px;transition:background-color .3s,color .3s}
+.bnav a.on{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+/* ---- Reveal ---- */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),box-shadow .4s,background-color 1.6s}
+.rv.in{opacity:1;transform:none}.rv.in.c:hover{transform:translateY(-4px)}
+.rv.now{transition:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero-bg{animation:none}.hero-st.b{animation:none}}
+.leaflet-popup-content-wrapper{border-radius:16px}
+.note h3{font-family:"Cormorant Garamond",serif;font-size:1.5rem;margin:0 0 8px;font-weight:600}.note.upd{border-left-color:var(--acc)}.note.act{border-left-color:var(--ok)}
+.ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ul li{display:flex;gap:10px;line-height:1.4}.ul time{flex:none;font-size:.78rem;font-weight:700;color:var(--acc);min-width:76px;padding-top:2px}.ul small,.ul .mu{color:var(--mute)}.ul .fw{flex:none}
+.lg{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;background:#fff;color:#1d2939;border:1px solid rgba(16,24,40,.12);border-radius:999px;padding:3px 10px 3px 4px;line-height:1.2;white-space:nowrap}.lg img{width:16px;height:16px;border-radius:4px;background:#fff}
+.lgs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}.srcb{position:absolute;right:12px;bottom:12px;z-index:2;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);border-radius:999px}
+.cimg{margin:-6px -6px 10px;height:150px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}.cimg img{max-width:100%;max-height:140px;object-fit:contain}.cimg img[src*="sixt.com"]{width:100%;height:150px;max-height:none;object-fit:cover;object-position:center 62%}
+.rvb{display:inline-block;font-size:.8rem;border-radius:10px;padding:4px 10px;margin:2px 0 6px}.rvb.good{background:#e3f4e8;color:#17663a}.rvb.mid{background:#fff1dc;color:#9a5b00}.rvb.bad{background:#fde4e1;color:#b42318}
+.acts{margin-top:auto;padding-top:12px;display:grid;gap:8px}.acts .go{margin:0!important;min-height:46px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem;line-height:1}.acts .wa{border-width:1.5px}.tg{align-items:stretch}.tc{height:100%;box-sizing:border-box}
+</style></head><body>
+<div class="pv" style="position:sticky;top:0;z-index:1001">🏡 Hier sammeln wir Ferienhäuser, Flüge und Mietwagen. Steht das Haus fest, geht es weiter in der <a href="./" style="color:#fff;text-decoration:underline">Ferien-App →</a></div>
+<section class="hero" id="top">
+<div class="hero-bg" style="background-image:linear-gradient(160deg,#1b84a6 0%,#0e4f6b 55%,#c9a46a 100%)"></div><div class="ov ov-morgen"></div><div class="ov ov-mittag"></div><div class="ov ov-abend"></div><div class="ov ov-nacht"></div><div class="hero-st"></div><div class="hero-st b"></div>
+<div class="hero-in">
+<p class="tod" id="tod"></p>
+<div class="brand"><img src="logo.svg?v=2" alt="Logo: vier Freunde mit erhobenen Armen vor dem Sonnenuntergang am Meer"></div>
+<p class="hello">Hallo Ferienfreunde</p>
+<h1>Unterkunft Sardinien <span>2027</span></h1>
+<p class="sub">Hotels an der Costa Smeralda · 4 Personen · nur Erwachsene, mind. 4 Sterne, Frühstück, Meerzugang, sehr gute Bewertungen</p>
+<div class="facts"><span>📅 11. – 18. September 2027 · 7 Nächte</span><span>💰 Budget noch offen</span><span id="cnt"></span></div>
+<div class="cta"><a class="btn pri" href="#haeuser">Häuser entdecken</a><a class="btn gl" href="#anreise">Anreise &amp; Mietwagen</a></div>
+</div>
+<a class="cue" href="#intro" aria-label="Weiter nach unten"><span></span></a>
+</section>
+<script>(function(){
+const T={morgen:["🌅","Morgen auf Sardinien","#f0b98f"],mittag:["☀️","Mittag auf Sardinien","#0f6fc0"],abend:["🌇","Abend auf Sardinien","#3b2466"],nacht:["🌙","Nacht auf Sardinien","#03060f"]};
+let fixed=null;try{const q=new URLSearchParams(location.search).get("zeit");if(T[q])fixed=q}catch(e){}
+function now(){const p=new Intl.DateTimeFormat("de-CH",{timeZone:"Europe/Zurich",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());const g=t=>+p.find(x=>x.type==t).value;return[g("hour"),g("minute")]}
+function tod(h){return h>=6&&h<11?"morgen":h>=11&&h<17?"mittag":h>=17&&h<21?"abend":"nacht"}
+function apply(){const [hh,mm]=now();const k=fixed||tod(hh);document.documentElement.dataset.tod=k;const t=T[k];
+ const el=document.getElementById("tod");if(el)el.textContent=`${t[0]} ${t[1]}${fixed?"":" · "+String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0")}`;
+ const m=document.getElementById("tc");if(m)m.content=t[2];
+ document.querySelectorAll(".todsw button").forEach(b=>b.classList.toggle("on",(b.dataset.k||"")==(fixed||"")))}
+window.setTod=k=>{fixed=k||null;apply()};
+apply();setInterval(apply,60000);
+// sanftes Einblenden beim Scrollen; schon gezeigte Elemente erscheinen nach Neuzeichnen sofort
+const seen=new Set();const key=e=>e.id||e.querySelector("h2,h3,h4")?.textContent||"";
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");seen.add(key(e.target));io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:.08}):null;
+function scan(){document.querySelectorAll(".rv:not(.in):not([data-o])").forEach(e=>{if(!io||seen.has(key(e))){e.classList.add("now","in");requestAnimationFrame(()=>e.classList.remove("now"));return}e.dataset.o=1;io.observe(e)})}
+new MutationObserver(()=>scan()).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener("DOMContentLoaded",scan);
+})();
+</script>
+<div class="page">
+<section class="intro rv" id="intro">
+<div class="notes">
+<div class="note upd"><h3>Updates</h3><ul class="ul">
+<li><time>15.12.2026</time><span>Zwei Hotels nur für Erwachsene eingetragen. Preise für unsere Reisedaten fehlen noch.</span></li>
+<li><time>14.12.2026</time><span>Neu für Sardinien, 11.–18. September 2027. Noch ohne Häuser: Wir sammeln hier Kandidaten, Flüge und Mietwagen und geben mit ☆ Sterne.</span></li>
+</ul></div>
+<div class="note act"><h3>Wer hat was bewertet</h3><ul class="ul" id="feed"><li class="mu">Wird geladen …</li></ul></div>
+</div>
+<section class="vote" id="vote">
+<h2>Sterne der Gruppe</h2>
+<p class="who">Wer bist du? <span id="people"></span></p>
+<p class="vh" id="vh"></p>
+<div id="rank"></div>
+</section>
+</section>
+<section class="overview rv"><p class="kicker">Übersicht</p><h2 class="sec">Alle Häuser auf einen Blick</h2>
+<p class="maphint">Die Häuser mit den meisten Sternen stehen zuerst. Grün = Top 3, Orange = über Budget. Antippen springt zum Haus.</p>
+<div id="legend"></div></section>
+<div class="wrap" id="haeuser"><p class="kicker">Die Auswahl</p><h2 class="sec">Unsere Häuser</h2>
+<div class="bar"><div class="in">
+<select id="reg"><option value="">Alle Orte</option></select>
+<select id="nw"><option value="">Alle Häuser</option><option value="neu">Nur neue Häuser</option><option value="alt">Nur bisherige Häuser</option></select>
+<select id="acf"><option value="">Klimaanlage: alle</option><option value="ja">Nur mit Klimaanlage (inklusive)</option><option value="any">Mit Klimaanlage (auch gegen Gebühr)</option></select>
+<select id="sort"><option value="e">Empfehlung zuerst</option><option value="p">Günstigste zuerst</option><option value="k">Am nächsten beim Flughafen</option><option value="s">Beste Bewertung zuerst</option><option value="z">Meiste Schlafzimmer</option></select>
+<button id="fo">⭐ Nur meine Sterne</button>
+</div></div>
+<div class="split"><aside class="mapcol"><div id="map" role="region" aria-label="Karte von Sardinien mit allen Häusern"></div></aside>
+<main id="list"></main></div></div>
+<section id="anreise" class="rv"><p class="kicker">Unterwegs</p>
+<h2 class="sec">Anreise &amp; Mietwagen</h2>
+<p class="sub">Hinflug Samstag 11.9., Rückflug Samstag 18.9. Abflug ab Zürich und Düsseldorf, Ziel vermutlich Olbia (OLB). Wie viele Mietwagen wir brauchen, klären wir noch.</p>
+<div class="note">Hier sammeln wir Flug- und Mietwagenangebote. Wir fliegen von zwei Orten, darum sammeln wir die Flüge pro Abflughafen. Preise gelten für die Personen, die dort starten, hin und zurück. Flugpreise ändern sich laufend, gebucht wird immer beim Anbieter.</div>
+<h3 id="flug" style="scroll-margin-top:12px">✈️ Flüge</h3>
+<div class="tg" id="flights"></div>
+<p class="vh">Suche: <a href="https://www.google.com/travel/flights?q=Flights%20from%20Zurich%20to%20Olbia%20on%202027-09-11%20through%202027-09-18%20for%202%20adults&amp;hl=de" target="_blank" rel="noopener">Zürich → Olbia</a> · <a href="https://www.google.com/travel/flights?q=Flights%20from%20Dusseldorf%20to%20Olbia%20on%202027-09-11%20through%202027-09-18%20for%202%20adults&amp;hl=de" target="_blank" rel="noopener">Düsseldorf → Olbia</a> · <a href="https://www.kiwi.com/de/" target="_blank" rel="noopener">Kiwi.com</a></p>
+<h3 id="auto" style="scroll-margin-top:12px">🚗 Mietwagen</h3>
+<p class="sub">Abholung Sa 11.9., Rückgabe Sa 18.9. Die Uhrzeiten richten sich nach den Flügen. Beim Vergleich auf unbegrenzte Kilometer und Vollkasko ohne Selbstbehalt achten.</p>
+<div class="tg" id="cars"></div>
+<p class="tsum" id="tsum"></p>
+</section>
+<footer>Preise für 7 Nächte in EUR. Bei Hotels meist pro Zimmer und Nacht. Vor dem Buchen bitte Preis, Zimmer und Stornobedingungen beim Anbieter prüfen.</footer></div>
+<script>
+const D=[
+ {
+  "id": "grand-relais-dei-nuraghi",
+  "name": "Grand Relais dei Nuraghi",
+  "price": null,
+  "ort": "Baia Sardinia (Arzachena), Costa Smeralda",
+  "km": 35,
+  "top": 1,
+  "neu": true,
+  "view": "Panorama auf Maddalena-Archipel und Golf von Arzachena",
+  "hl": [
+   "5 Sterne, nur Erwachsene (ab 16)",
+   "Privatstrand",
+   "Frühstücksbuffet",
+   "Pool",
+   "34 Zimmer"
+  ],
+  "url": "https://www.charmingsardinia.com/sardinien/grand-relais-dei-nuraghi",
+  "score": 9,
+  "n": 84,
+  "max": 10,
+  "rsrc": "icastelli.net",
+  "src": "icastelli.net",
+  "eur": "ab 350 € pro Zimmer und Nacht in der Nebensaison (Charming Sardinia). Preis für 11.–18.9.2027 noch prüfen",
+  "lat": 41.1,
+  "lng": 9.43,
+  "ac": "ja",
+  "act": "laut Anbieter vorhanden",
+  "warn": "Strandabstand je nach Quelle 200–500 m. Preis und Verfügbarkeit für 11.–18.9.2027 prüfen. Lage auf der Karte ungefähr."
+ },
+ {
+  "id": "pelican-beach-resort",
+  "name": "The Pelican Beach Resort & Spa",
+  "price": null,
+  "ort": "Pittulongu (Olbia), Nordosten",
+  "km": null,
+  "kmt": "ca. 20 Min. Fahrt bis Flughafen",
+  "top": null,
+  "neu": true,
+  "view": "Golf von Olbia, Strand direkt vor dem Haus (Pelican Villa)",
+  "hl": [
+   "4 Sterne, nur Erwachsene",
+   "Direkt am Strand",
+   "Frühstücksbuffet kostenlos",
+   "Spa",
+   "Pool"
+  ],
+  "url": "https://www.dertour.de/hotel/the-pelican-beach-resort-spa-adults-only-111WvF",
+  "score": 4.4,
+  "n": 82,
+  "max": 6,
+  "rsrc": "alltours",
+  "src": "alltours",
+  "eur": "noch keine Preise für 11.–18.9.2027 gefunden",
+  "lat": 40.96,
+  "lng": 9.56,
+  "ac": "ja",
+  "act": "laut Anbieter vorhanden",
+  "warn": "Laut einer Quelle ist der Strand nicht privat und teils belebt. Preis für 11.–18.9.2027 prüfen. Lage auf der Karte ungefähr."
+ }
+];const B=10000; // Unterkünfte hier eintragen; price:null = Preis noch offen; B = Budget in EUR
+// Gemeinsamer Speicher (Firebase Realtime Database). Leer = Sterne nur auf diesem Gerät.
+const DB="https://sardinien-ferienreise-2027-default-rtdb.europe-west1.firebasedatabase.app"; // Adresse der eigenen Firebase Realtime Database eintragen, z. B. "https://sardinien-2027-default-rtdb.europe-west1.firebasedatabase.app"
+const PEOPLE=["Ilona","Diana","Wolfgang","Stefan"];
+let me="";try{me=localStorage.getItem("me")||""}catch(e){}
+let V={};
+if(!DB){try{V=JSON.parse(localStorage.getItem("votes")||"{}")}catch(e){}}
+const mine=x=>!!(me&&V[me]&&V[me][x.id]);
+const who=x=>PEOPLE.filter(p=>V[p]&&V[p][x.id]);
+let LOG=null;
+function logAct(id,on){fetch(DB+"/log.json",{method:"POST",body:JSON.stringify({w:me,h:id,on:on,t:{".sv":"timestamp"}})}).then(()=>loadFeed()).catch(()=>{})}
+function itemName(id){const h=D.find(x=>x.id==id);if(h)return h.name;const fl=FL.find(x=>x.id==id);if(fl)return "Flug "+fl.out[0]+" ("+fl.out[1]+")";const c=CARS.find(x=>x.id==id);if(c)return "Mietwagen "+c.name;return null}
+function ago(t){const m=Math.round((Date.now()-t)/60000);if(m<1)return "gerade eben";if(m<60)return "vor "+m+" Min.";const h=Math.round(m/60);if(h<24)return "vor "+h+" Std.";const d=new Date(t);return d.toLocaleDateString("de-CH",{day:"numeric",month:"numeric"})+", "+d.toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"})}
+async function loadFeed(){if(!DB)return;try{const r=await fetch(DB+'/log.json?orderBy="$key"&limitToLast=25',{cache:"no-store"});LOG=r.ok?Object.values((await r.json())||{}):"x"}catch(e){LOG="x"}drawFeed()}
+function drawFeed(){const el=document.getElementById("feed");if(!el||LOG===null)return;
+ if(LOG==="x"){el.innerHTML='<li class="mu">Die Liste ist noch nicht eingerichtet.</li>';return}
+ const L=LOG.filter(e=>e&&PEOPLE.includes(e.w)&&itemName(e.h)&&typeof e.t=="number").sort((a,b)=>b.t-a.t).slice(0,12);
+ el.innerHTML=L.length?L.map(e=>`<li><span class="fw">${e.on?"⭐":"✖️"}</span><span><b>${esc(e.w)}</b> hat ${esc(itemName(e.h))} ${e.on?"einen Stern gegeben":"den Stern entfernt"}<br><small>${ago(e.t)}</small></span></li>`).join(""):'<li class="mu">Ab jetzt erscheint hier jeder neue Stern. Wer bisher was mag, steht in der Rangliste.</li>'}
+async function load(){if(!DB)return;loadFeed();try{const r=await fetch(DB+"/votes.json",{cache:"no-store"});if(r.ok){V=(await r.json())||{};setStatus("");draw()}else setStatus("Sterne konnten nicht geladen werden.")}catch(e){setStatus("Keine Verbindung. Sterne werden nicht aktualisiert.")}}
+function setStatus(t){const el=document.getElementById("vh");el.textContent=t||(DB?"Die Liste aktualisiert sich von selbst, wenn jemand einen Stern setzt oder entfernt.":"Hinweis: Die gemeinsame Zählung ist noch nicht eingerichtet. Sterne werden vorerst nur auf diesem Gerät gespeichert.")}
+async function toggle(id){
+ if(!me){const v=document.getElementById("vote");v.scrollIntoView({behavior:"smooth"});v.classList.add("ask");setTimeout(()=>v.classList.remove("ask"),2500);return}
+ V[me]=V[me]||{};const on=!V[me][id];if(on)V[me][id]=true;else delete V[me][id];draw();
+ if(!DB){try{localStorage.setItem("votes",JSON.stringify(V))}catch(e){};return}
+ try{const r=await fetch(`${DB}/votes/${me}/${id}.json`,{method:on?"PUT":"DELETE",body:on?"true":undefined});if(!r.ok)throw 0;logAct(id,on);load()}
+ catch(e){setStatus("Speichern hat nicht geklappt. Bitte nochmals versuchen.");load()}
+}
+function drawPeople(){document.getElementById("people").innerHTML=PEOPLE.map(p=>`<button class="pp-b${p==me?" on":""}" data-p="${p}">${p}</button>`).join("");
+ document.querySelectorAll(".pp-b").forEach(b=>b.onclick=()=>{me=b.dataset.p;try{localStorage.setItem("me",me)}catch(e){};drawPeople();draw()})}
+function drawRank(){
+ const L=D.map((x,i)=>({x,i,w:who(x)})).filter(o=>o.w.length).sort((a,b)=>b.w.length-a.w.length||(a.x.top||99)-(b.x.top||99));
+ document.getElementById("rank").innerHTML=L.length?`<ol>${L.map(o=>`<li><a href="#h${o.i}" onclick="goHouse(${o.i});return false"><span class="rs">${"⭐".repeat(o.w.length)}</span><span><b>${esc(o.x.name)}</b><br><small>${esc(o.x.ort)}${o.x.price==null?"":" · "+f(o.x.price)}</small></span><span class="rw">${o.w.map(esc).join(", ")}</span></a></li>`).join("")}</ol>`:"<p class=\"vh\">Noch keine Sterne vergeben. Tippt bei einem Haus auf ☆.</p>"}
+let onlyFav=false;
+const reg=document.getElementById("reg");const nw=document.getElementById("nw");const acf=document.getElementById("acf");
+[...new Set(D.map(x=>x.ort))].sort().forEach(r=>{const o=document.createElement("option");o.value=o.textContent=r;reg.appendChild(o)});
+const f=n=>"EUR "+Math.round(n).toLocaleString("de-CH");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SITE="https://DEIN-NAME.github.io/sardinien-2027/archiv.html";
+const lg=(d,n)=>`<span class="lg">${d?`<img src="https://icons.duckduckgo.com/ip3/${d}.ico" alt="" loading="lazy" onerror="this.remove()">`:""}${esc(n)}</span>`;
+const lgs=a=>`<div class="lgs">${a.map(p=>lg(p[0],p[1])).join("")}</div>`;
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
+const waT=t=>"https://wa.me/?text="+encodeURIComponent(t);
+const wa=x=>"https://wa.me/?text="+encodeURIComponent(`🏡 ${x.name}\n📍 ${x.ort}\n💰 ${x.price==null?"Preis noch offen":f(x.price)+" für 7 Nächte (11.–18.9.2027)"}\n👉 ${SITE}#h${D.indexOf(x)}`);
+const rk=x=>x.score?(x.score/x.max)*Math.min(x.n,20):0;
+const AP_FROM="Abflughafen",AP_TO="Olbia"; // pro Flug kann "from:" gesetzt werden, z. B. from:"Zürich" oder from:"Düsseldorf"
+const GF="https://www.google.com/travel/flights?q=Flights%20from%20Zurich%20to%20Olbia%20on%202027-09-11%20through%202027-09-18%20for%202%20adults&hl=de";
+const GFD="https://www.google.com/travel/flights?q=Flights%20from%20Dusseldorf%20to%20Olbia%20on%202027-09-11%20through%202027-09-18%20for%202%20adults&hl=de";
+const EMPTY_FL='<div class="tc"><h4>Noch keine Flüge eingetragen</h4><div class="loc">Wir fliegen von zwei Orten, darum sammeln wir die Flüge pro Abflughafen. Bis Angebote eingetragen sind: Suche mit euren Daten (Sa 11.9. bis Sa 18.9., hier je 2 Personen angenommen).</div><div class="acts"><a class="go" href="'+GF+'" target="_blank" rel="noopener">Zürich → Olbia suchen</a><a class="go" href="'+GFD+'" target="_blank" rel="noopener">Düsseldorf → Olbia suchen</a></div></div>';
+const EMPTY_CARS='<div class="tc"><h4>Noch keine Mietwagen eingetragen</h4><div class="loc">Wenn Flughafen und Flugzeiten feststehen, vergleichen wir hier Angebote.</div><div class="acts"><a class="go" href="https://www.billiger-mietwagen.de/" target="_blank" rel="noopener">Zu billiger-mietwagen.de</a></div></div>';
+// Beispiel für einen Flug:  {id:"fl-1",rec:1,tag:"Empfehlung",out:["LX 1234","10:00","12:00"],back:["LX 1235","13:00","15:00"],air:"Swiss, beide Wege",price:900,url:"https://..."}
+// Beispiel für ein Auto:    {id:"car-1",name:"Fiat 500X",cls:"Kleiner SUV · 5 Sitze",price:600,prov:[["sixt.com","Sixt"]],url:"https://..."}
+const FL=[];
+const CARS=[];
+const SIXT="https://www.sixt.com/";
+function tStars(id){const w=PEOPLE.filter(p=>V[p]&&V[p][id]);return w.length?`<div class="stars">${"⭐".repeat(w.length)} ${w.map(esc).join(", ")}</div>`:""}
+function tFav(id){return `<button class="fav" data-id="${id}" aria-label="Stern setzen oder entfernen">${me&&V[me]&&V[me][id]?"⭐":"☆"}</button>`}
+function drawTravel(){
+ const fe=document.getElementById("flights");if(!fe)return;
+ fe.innerHTML=!FL.length?EMPTY_FL:FL.map(o=>`<div class="tc rv${o.rec?" rec":""}" id="${o.id}">${o.tag?`<span class="badge${o.alt?" alt":""}">${o.tag}</span>`:""}
+ <div class="t"><h4>${esc(o.air)}</h4>${tFav(o.id)}</div>${lgs([/Swiss/.test(o.air)&&["swiss.com","Swiss"],/Edelweiss/.test(o.air)&&["flyedelweiss.com","Edelweiss"],/Vueling/.test(o.air)&&["vueling.com","Vueling"],["kiwi.com","über Kiwi.com"]].filter(Boolean))}${tStars(o.id)}
+ <div class="tl"><b>Hin</b> Sa 11.9. · ${o.out[1]} ${o.from||AP_FROM} → ${o.out[2]} ${AP_TO} · ${o.out[0]}</div>
+ <div class="tl"><b>Rück</b> Sa 18.9. · ${o.back[1]} ${AP_TO} → ${o.back[2]} ${o.from||AP_FROM} · ${o.back[0]}</div>
+ <div class="price">ca. ${f(o.price)} <span class="pp">für 4 Personen · ca. ${f(o.price/4)} pro Person</span></div>
+ ${o.note?`<div class="loc">${esc(o.note)}</div>`:""}
+ <div class="acts"><a class="go" href="${o.url}" target="_blank" rel="noopener">Zum Angebot</a>
+ <a class="go wa" href="${waT(`✈️ Flug ${o.air}\nHin Sa 11.9. ${o.out[1]} ${o.from||AP_FROM} → ${o.out[2]} ${AP_TO} (${o.out[0]})\nRück Sa 18.9. ${o.back[1]} ${AP_TO} → ${o.back[2]} ${o.from||AP_FROM} (${o.back[0]})\n💰 ca. ${f(o.price)} für 4 Personen\n👉 ${SITE}#${o.id}`)}" target="_blank" rel="noopener">💬 In WhatsApp diskutieren</a></div></div>`).join("");
+ document.getElementById("cars").innerHTML=!CARS.length?EMPTY_CARS:CARS.map(o=>`<div class="tc rv${o.rec?" rec":""}" id="${o.id}">${o.img?`<div class="cimg"><img src="${o.img}" alt="${esc(o.name)}" loading="lazy" onerror="this.parentNode.remove()"></div>`:""}${o.tag?`<span class="badge${o.alt?" alt":""}">${o.tag}</span>`:""}
+ <div class="t"><h4>${esc(o.name)} <span class="pp">oder ähnlich</span></h4>${tFav(o.id)}</div>${tStars(o.id)}
+ ${lgs(o.prov||[])}${o.rv?`<div class="rvb ${o.rv[0]>=4?"good":o.rv[0]>=3.5?"mid":"bad"}">${o.rv[0]>=4?"👍":o.rv[0]>=3.5?"➖":"⚠️"} <b>${esc(o.rv[3])} ${String(o.rv[0].toFixed(1)).replace(".",",")}/5</b> · ${o.rv[1]} Bewertungen · ${esc(o.rv[2])}</div>`:""}<div class="loc">${o.bm?esc(o.cls):esc(o.cls)+" · Automatik"}</div>
+ <div class="price">ca. ${f(o.price)} <span class="pp">pro Auto${o.eur?` (EUR ${o.eur})`:""} · 2 Autos ca. ${f(o.price*2)}</span></div>
+ ${o.inc?`<div class="loc">✅ ${esc(o.inc)}</div>`:`<div class="loc">⚠️ Ohne Extra-Schutz kann der Selbstbehalt hoch sein. Vollschutz und Zusatzfahrer vor dem Buchen prüfen.</div>`}
+ <div class="loc">ca. ${f(o.price/7)} pro Tag und Auto</div>
+ <div class="acts">${o.bm?`<a class="go" href="${o.url}" target="_blank" rel="noopener">Zum Angebot</a>`:`<a class="go" href="${SIXT}" target="_blank" rel="noopener">Zum Angebot</a>`}
+ <a class="go wa" href="${waT(`🚗 Mietwagen ${o.name} oder ähnlich (${o.bm?"billiger-mietwagen.de, mit Rundumschutz":"Sixt"}, Flughafen)\n💰 ca. ${f(o.price)} pro Auto · 2 Autos ca. ${f(o.price*2)}\n👉 ${SITE}#${o.id}`)}" target="_blank" rel="noopener">💬 In WhatsApp diskutieren</a></div></div>`).join("");
+ document.getElementById("tsum").textContent="";
+}
+function jump(id){const el=document.getElementById(id);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.add("hi");setTimeout(()=>el.classList.remove("hi"),2200)}
+function draw(){drawTravel();
+ let L=D.filter(x=>(!reg.value||x.ort==reg.value)&&(!onlyFav||mine(x))&&(!nw.value||(nw.value=="neu")==!!x.neu)&&(!acf.value||(acf.value=="ja"?x.ac=="ja":x.ac!="unklar")));
+ const s=document.getElementById("sort").value;
+ L.sort((a,b)=>s=="e"?((a.top||99)-(b.top||99))||(rk(b)-rk(a)):s=="k"?(a.km??999)-(b.km??999):s=="p"?a.price-b.price:s=="s"?((b.score||0)/b.max-(a.score||0)/a.max)||(b.n-a.n):(b.sz||0)-(a.sz||0));
+ document.getElementById("cnt").textContent="🏠 "+L.length+" Unterkünfte";
+ document.getElementById("list").innerHTML=L.map(x=>`<article class="c rv" id="h${D.indexOf(x)}"><div class="media">
+ ${x.img?`<img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy" onerror="this.outerHTML=\x27<div class=ph>Bild nicht verfügbar</div>\x27">`:`<div class="ph">Kein Bild</div>`}<span class="plq">${x.price==null?"Preis offen":f(x.price)+"<small>7 Nächte</small>"}</span><a class="srcb" href="${esc(x.url)}" target="_blank" rel="noopener" title="Zum Anbieter">${lg(host(x.url),x.rsrc)}</a><button class="fav" data-id="${x.id}" aria-label="Stern setzen oder entfernen">${mine(x)?"⭐":"☆"}</button>${x.top?`<span class="topb">Top ${x.top}</span>`:""}</div>
+ <div class="b"><div class="t"><h2>${esc(x.name)}${x.neu?` <span class="new">Neu</span>`:""}</h2></div>${who(x).length?`<div class="stars">⭐ ${who(x).length}: ${who(x).map(esc).join(", ")}</div>`:""}
+ <div class="loc">📍 ${esc(x.ort)} · ${x.km!=null?x.km+" km bis Flughafen":esc(x.kmt||"")} · 👀 Blick: ${esc(x.view)}</div>
+ <div class="price">${x.price==null?"Preis noch offen":f(x.price)+' <span class="pp">gesamt · '+f(x.price/2)+' pro Paar</span>'}</div>${x.eur?`<div class="loc">Anbieter-Preis: ${esc(x.eur)}</div>`:""}
+ <div class="rt">${x.score?`👍 <b>${String(x.score).replace(".",",")} von ${x.max}</b> · ${x.n} ${x.n==1?"Bewertung":"Bewertungen"} auf ${esc(x.rsrc)}`:`👍 Noch keine Bewertungen auf ${esc(x.rsrc)}`}</div>
+ ${x.warn?`<div class="warn">⚠️ ${esc(x.warn)}</div>`:""}
+ <div class="ac ac-${x.ac}">❄️ Klimaanlage: ${x.ac=="ja"?"Ja":x.ac=="gebuehr"?"Ja, gegen Gebühr":"Unklar"} · ${esc(x.act)}</div>
+ ${x.price==null?"":`<div class="meter" title="Anteil am Budget"><i style="width:${Math.min(100,x.price/B*100)}%"></i></div>`}
+ <div class="loc">${x.price==null?"":Math.round(x.price/B*100)+"% vom Budget"}${x.sz?` · 🛏 ${x.sz} Schlafzimmer`:""}${x.bz?` · 🚿 ${x.bz} Bad`:""}</div>
+ <div class="tags">${x.hl.map(h=>`<span>${esc(h)}</span>`).join("")}</div>
+ <div class="acts"><a class="go" href="${esc(x.url)}" target="_blank" rel="noopener">Zum Angebot</a><a class="go wa" href="${wa(x)}" target="_blank" rel="noopener">💬 In WhatsApp diskutieren</a></div></div></article>`).join("")||"<p>Keine Unterkünfte gefunden.</p>";
+ document.querySelectorAll(".fav").forEach(b=>b.onclick=()=>toggle(b.dataset.id));
+ drawRank();if(typeof drawMap==="function")drawMap();
+}
+reg.onchange=draw;nw.onchange=draw;acf.onchange=draw;document.getElementById("sort").onchange=draw;
+document.getElementById("fo").onclick=e=>{onlyFav=!onlyFav;e.target.style.borderColor=onlyFav?"var(--acc)":"";draw()};
+drawPeople();setStatus("");draw();load();
+setInterval(()=>{if(!document.hidden)load()},10000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+let popOpen=false,mapPending=false,mapKey="";
+function drawMap(){
+ const ord=D.map((x,i)=>i).sort((a,b)=>who(D[b]).length-who(D[a]).length||D[a].price-D[b].price);
+ const key=ord.map(i=>i+":"+who(D[i]).join("")).join("|");
+ if(key===mapKey)return;
+ if(popOpen){mapPending=true;return}
+ mapPending=false;mapKey=key;
+ if(window.MAP)MAP.layer.clearLayers();
+ const leg=[];
+ ord.forEach((i,k)=>{const x=D[i];const col=x.price>B?"over":x.top?"top":"";const w=who(x);
+  if(window.addMarker&&x.lat)addMarker(x,i,k,col);
+  leg.push(`<a href="#h${i}" onclick="goHouse(${i});return false"><span class="num ${col}">${k+1}</span><span><b>${esc(x.name)}</b>${x.neu?` <span class="new">Neu</span>`:""}<br><small>${esc(x.ort)}</small>${w.length?`<br><span class="lst">${"⭐".repeat(w.length)} ${w.map(esc).join(", ")}</span>`:""}</span><span class="lp">${x.price==null?"":f(x.price)}</span></a>`);
+ });
+ document.getElementById("legend").innerHTML=leg.join("");
+}
+function goHouse(i){reg.value="";nw.value="";acf.value="";onlyFav=false;document.getElementById("fo").style.borderColor="";draw();
+ const el=document.getElementById("h"+i);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"start"});
+ el.classList.add("hi");setTimeout(()=>el.classList.remove("hi"),2500);}
+try{
+ const m=L.map("map",{scrollWheelZoom:false}).setView([41.0,9.3],9);
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(m);
+ const pts=D.filter(x=>x.lat).map(x=>[x.lat,x.lng]);
+ const layer=L.layerGroup().addTo(m);
+ window.MAP={m,layer,pop:(x,i)=>0};
+ window.addMarker=(x,i,k,col)=>{
+  const ic=L.divIcon({className:"",html:`<div class="num ${col}">${k+1}</div>`,iconSize:[26,26],iconAnchor:[13,13]});
+  L.marker([x.lat,x.lng],{icon:ic,title:x.name,zIndexOffset:100-k}).addTo(layer)
+   .bindPopup(()=>`<div class="pop">${x.img?`<img class="popimg" src="${esc(x.img)}" alt="${esc(x.name)}" onerror="this.remove()">`:""}<b>${x.top?"🏆 ":""}${esc(x.name)}</b><br>📍 ${esc(x.ort)}<br>💰 ${x.price==null?"Preis noch offen":f(x.price)+" gesamt"}<br>👍 ${x.score?`${String(x.score).replace(".",",")} von ${x.max} (${x.n} ${x.n==1?"Bewertung":"Bewertungen"}, ${esc(x.rsrc)})`:`Noch keine Bewertungen (${esc(x.rsrc)})`}<br>⭐ ${who(x).length?`${who(x).length}: ${who(x).map(esc).join(", ")}`:"Noch keine Sterne der Gruppe"}<br><a href="#h${i}" onclick="goHouse(${i});return false">Zum Haus ↓</a><a href="${esc(x.url)}" target="_blank" rel="noopener">Beim Anbieter ↗</a><br><a href="${wa(x)}" target="_blank" rel="noopener">💬 In WhatsApp diskutieren</a></div>`);
+ };
+ m.on("popupopen",e=>{const im=e.popup.getElement().querySelector("img");const up=()=>{e.popup.update()};if(im&&!im.complete){im.addEventListener("load",up);im.addEventListener("error",up)}else up();});
+ m.on("popupopen",()=>popOpen=true);m.on("popupclose",()=>{popOpen=false;if(mapPending)drawMap()});
+ const fit=()=>{if(popOpen)return;m.invalidateSize();if(pts.length)m.fitBounds(pts,{padding:[30,30],maxZoom:11})};
+ fit();window.addEventListener("load",fit);setTimeout(fit,600);
+ if(window.ResizeObserver)new ResizeObserver(()=>fit()).observe(document.getElementById("map"));
+}catch(e){document.getElementById("map").outerHTML='<p class="maphint">Karte konnte nicht geladen werden.</p>';}
+drawMap();
+const mh=location.hash.match(/^#h(\d+)$/);if(mh)setTimeout(()=>goHouse(+mh[1]),300);
+const mt=location.hash.match(/^#((?:fl|car)-\d+)$/);if(mt)setTimeout(()=>{const e=document.getElementById(mt[1]);if(e)e.scrollIntoView({behavior:"smooth",block:"center"})},400);
+</script><nav class="bnav" aria-label="Bereiche">
+<a href="#top" data-s="top"><span>🏡</span>Häuser</a>
+<a href="#flug" data-s="flug"><span>✈️</span>Flüge</a>
+<a href="#auto" data-s="auto"><span>🚗</span>Autos</a>
+<a href="#vote" data-s="vote"><span>⭐</span>Rangliste</a>
+<a href="./"><span>🌴</span>Ferien-App</a>
+</nav>
+<script>(function(){const L=[...document.querySelectorAll(".bnav a[data-s]")];
+L.forEach(a=>a.onclick=e=>{e.preventDefault();const id=a.dataset.s;if(id=="top")window.scrollTo({top:0,behavior:"smooth"});else document.getElementById(id).scrollIntoView({behavior:"smooth",block:"start"})});
+function act(){const y=window.scrollY+window.innerHeight*0.35;const pos=k=>document.getElementById(k).getBoundingClientRect().top+window.scrollY;
+ let cur="top";const v=pos("vote"),vb=v+document.getElementById("vote").offsetHeight;
+ if(y>=pos("auto"))cur="auto";else if(y>=pos("flug"))cur="flug";else if(y>=v&&y<vb)cur="vote";
+ L.forEach(a=>a.classList.toggle("on",a.dataset.s==cur))}
+addEventListener("scroll",act,{passive:true});act()})();
+</script>
+</body></html>
