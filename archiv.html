@@ -373,7 +373,7 @@ const reg=document.getElementById("reg");const nw=document.getElementById("nw");
 [...new Set(D.map(x=>x.ort))].sort().forEach(r=>{const o=document.createElement("option");o.value=o.textContent=r;reg.appendChild(o)});
 const f=n=>"EUR "+Math.round(n).toLocaleString("de-CH");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const SITE="https://DEIN-NAME.github.io/sardinien-2027/archiv.html";
+const SITE="https://github.com/Miatanet1213/Ferienplaner-Sardinien-2027/archiv.html";
 const lg=(d,n)=>`<span class="lg">${d?`<img src="https://icons.duckduckgo.com/ip3/${d}.ico" alt="" loading="lazy" onerror="this.remove()">`:""}${esc(n)}</span>`;
 const lgs=a=>`<div class="lgs">${a.map(p=>lg(p[0],p[1])).join("")}</div>`;
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
