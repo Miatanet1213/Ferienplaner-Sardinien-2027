@@ -1,5 +1,5 @@
 (function(){
-const T={morgen:["🌅","Morgen auf Mallorca","#f0b98f"],mittag:["☀️","Mittag auf Mallorca","#0f6fc0"],abend:["🌇","Abend auf Mallorca","#3b2466"],nacht:["🌙","Nacht auf Mallorca","#03060f"]};
+const T={morgen:["🌅","Morgen auf Sardinien","#f0b98f"],mittag:["☀️","Mittag auf Sardinien","#0f6fc0"],abend:["🌇","Abend auf Sardinien","#3b2466"],nacht:["🌙","Nacht auf Sardinien","#03060f"]};
 let fixed=null;try{const q=new URLSearchParams(location.search).get("zeit");if(T[q])fixed=q}catch(e){}
 function now(){const p=new Intl.DateTimeFormat("de-CH",{timeZone:"Europe/Zurich",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());const g=t=>+p.find(x=>x.type==t).value;return[g("hour"),g("minute")]}
 function tod(h){return h>=6&&h<11?"morgen":h>=11&&h<17?"mittag":h>=17&&h<21?"abend":"nacht"}

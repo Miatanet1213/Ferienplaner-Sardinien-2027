@@ -3,7 +3,7 @@
     "votes": {
       ".read": true,
       "$person": {
-        ".write": "$person === 'Ilona' || $person === 'Nicole' || $person === 'Stefan' || $person === 'Alex'",
+        ".write": "$person === 'Ilona' || $person === 'Diana' || $person === 'Stefan' || $person === 'Wolfgang'",
         "$id": { ".validate": "newData.val() === true" }
       }
     },
@@ -11,7 +11,7 @@
       ".read": true,
       "$eintrag": {
         ".write": "!data.exists() && newData.exists()",
-        ".validate": "newData.hasChildren(['w','h','on','t']) && newData.child('t').val() <= now && newData.child('t').val() > now - 60000 && newData.child('on').isBoolean() && newData.child('h').isString() && newData.child('h').val().length < 60 && (newData.child('w').val() === 'Ilona' || newData.child('w').val() === 'Nicole' || newData.child('w').val() === 'Stefan' || newData.child('w').val() === 'Alex')",
+        ".validate": "newData.hasChildren(['w','h','on','t']) && newData.child('t').val() <= now && newData.child('t').val() > now - 60000 && newData.child('on').isBoolean() && newData.child('h').isString() && newData.child('h').val().length < 60 && (newData.child('w').val() === 'Ilona' || newData.child('w').val() === 'Diana' || newData.child('w').val() === 'Stefan' || newData.child('w').val() === 'Wolfgang')",
         "$feld": { ".validate": "$feld === 'w' || $feld === 'h' || $feld === 'on' || $feld === 't'" }
       }
     },
@@ -26,7 +26,7 @@
         "u": { ".validate": "newData.isString() && newData.val().length <= 400 && newData.val().beginsWith('http')" },
         "lat": { ".validate": "newData.isNumber()" },
         "lng": { ".validate": "newData.isNumber()" },
-        "w": { ".validate": "newData.val() === 'Ilona' || newData.val() === 'Nicole' || newData.val() === 'Stefan' || newData.val() === 'Alex'" },
+        "w": { ".validate": "newData.val() === 'Ilona' || newData.val() === 'Diana' || newData.val() === 'Stefan' || newData.val() === 'Wolfgang'" },
         "t": { ".validate": "newData.isNumber()" },
         "$x": { ".validate": false }
       }
@@ -34,7 +34,7 @@
     "plan": {
       ".read": true,
       "$tag": {
-        ".write": "$tag.matches(/^2027-06-(0[5-9]|1[0-9])$/)",
+        ".write": "$tag.matches(/^2027-09-(1[1-8])$/)",
         "p": { ".validate": "newData.isString() && newData.val().length <= 500" },
         "k": { ".validate": "newData.isString() && newData.val().length <= 40" },
         "$x": { ".validate": false }
@@ -57,8 +57,8 @@
       "$id": {
         ".write": true,
         ".validate": "newData.hasChildren(['w','d','t'])",
-        "w": { ".validate": "newData.val() === 'Ilona' || newData.val() === 'Nicole' || newData.val() === 'Stefan' || newData.val() === 'Alex'" },
-        "d": { ".validate": "newData.isString() && newData.val().matches(/^2027-06-(0[5-9]|1[0-9])$/)" },
+        "w": { ".validate": "newData.val() === 'Ilona' || newData.val() === 'Diana' || newData.val() === 'Stefan' || newData.val() === 'Wolfgang'" },
+        "d": { ".validate": "newData.isString() && newData.val().matches(/^2027-09-(1[1-8])$/)" },
         "s": { ".validate": "newData.isString() && newData.val().length <= 500" },
         "img": { ".validate": "newData.isString() && newData.val().beginsWith('data:image/jpeg;base64,') && newData.val().length <= 400000" },
         "t": { ".validate": "newData.isNumber()" },
