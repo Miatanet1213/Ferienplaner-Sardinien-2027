@@ -307,7 +307,7 @@ document.addEventListener("DOMContentLoaded",scan);
 </section>
 
 <section class="sect rv" id="haus"><p class="kicker">Unser Zuhause</p><h2 class="sec">Die Unterkunft</h2>
-<p class="lead">Wir haben noch nichts gebucht. Gesucht ist ein Hotel nur für Erwachsene mit mindestens 4 Sternen, Frühstück, Meerzugang und sehr guten Bewertungen. Auf der Seite Haus-Auswahl sammeln und bewerten wir die Kandidaten. Sobald es feststeht, tragen wir hier Adresse, Check-in und Kontakt ein.</p>
+<p class="lead">Wir haben noch nichts gebucht. Gesucht ist ein Hotel nur für Erwachsene mit mindestens 4 Sternen, Frühstück und Halbpension, Meerzugang und sehr guten Bewertungen. Auf der Seite Haus-Auswahl sammeln und bewerten wir die Kandidaten. Sobald es feststeht, tragen wir hier Adresse, Check-in und Kontakt ein.</p>
 <div class="grid2">
 <div class="card"><h3 style="margin-top:0">Das Wichtigste</h3><dl class="kv">
 <dt>Anreise</dt><dd>Sa 11. September 2027 · Check-in ab <span class="todo">noch offen</span></dd>
@@ -389,9 +389,9 @@ document.addEventListener("DOMContentLoaded",scan);
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 // ===== Grundlagen =====
-const DB=""; // Adresse der eigenen Firebase Realtime Database eintragen, z. B. "https://sardinien-2027-default-rtdb.europe-west1.firebasedatabase.app"
+const DB="https://miatanet1213.github.io/Ferienplaner-Sardinien-2027"; // Adresse der eigenen Firebase Realtime Database eintragen, z. B. "https://sardinien-2027-default-rtdb.europe-west1.firebasedatabase.app"
 const PEOPLE=["Ilona","Diana","Wolfgang","Stefan"];
-const SITE="https://github.com/Miatanet1213/Ferienplaner-Sardinien-2027/";
+const SITE="https://DEIN-NAME.github.io/sardinien-2027/";
 const HOME=[41.13,9.5]; // Platzhalter Costa Smeralda (Porto Cervo), später durch die Lage des Hauses ersetzen
 const T0=new Date("2027-09-11T12:00:00+02:00"),T1=new Date("2027-09-18T12:00:00+02:00"); // Uhrzeiten später an die Flüge anpassen
 const DAYS=[];for(let i=0;i<=7;i++){const d=new Date(Date.UTC(2027,8,11+i));DAYS.push(d.toISOString().slice(0,10))}

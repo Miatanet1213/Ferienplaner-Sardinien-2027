@@ -208,7 +208,7 @@ footer{max-width:none;padding:0 0 32px}
 <div class="brand"><img src="logo.svg?v=2" alt="Logo: vier Freunde mit erhobenen Armen vor dem Sonnenuntergang am Meer"></div>
 <p class="hello">Hallo Ferienfreunde</p>
 <h1>Unterkunft Sardinien <span>2027</span></h1>
-<p class="sub">Hotels an der Costa Smeralda · 4 Personen · nur Erwachsene, mind. 4 Sterne, Frühstück, Meerzugang, sehr gute Bewertungen</p>
+<p class="sub">Hotels an der Costa Smeralda · 4 Personen · nur Erwachsene, mind. 4 Sterne, Frühstück und Halbpension, Meerzugang, sehr gute Bewertungen</p>
 <div class="facts"><span>📅 11. – 18. September 2027 · 7 Nächte</span><span>💰 Budget noch offen</span><span id="cnt"></span></div>
 <div class="cta"><a class="btn pri" href="#haeuser">Häuser entdecken</a><a class="btn gl" href="#anreise">Anreise &amp; Mietwagen</a></div>
 </div>
@@ -237,6 +237,7 @@ document.addEventListener("DOMContentLoaded",scan);
 <section class="intro rv" id="intro">
 <div class="notes">
 <div class="note upd"><h3>Updates</h3><ul class="ul">
+<li><time>16.12.2026</time><span>Neu: Halbpension als Kriterium. Drei Hotels mit Halbpension, nur Erwachsene: Grand Relais dei Nuraghi, The Pelican und Grand Hotel Resort Ma&amp;Ma. Preise für unsere Reisedaten fehlen noch.</span></li>
 <li><time>15.12.2026</time><span>Zwei Hotels nur für Erwachsene eingetragen. Preise für unsere Reisedaten fehlen noch.</span></li>
 <li><time>14.12.2026</time><span>Neu für Sardinien, 11.–18. September 2027. Noch ohne Häuser: Wir sammeln hier Kandidaten, Flüge und Mietwagen und geben mit ☆ Sterne.</span></li>
 </ul></div>
@@ -288,10 +289,10 @@ const D=[
   "view": "Panorama auf Maddalena-Archipel und Golf von Arzachena",
   "hl": [
    "5 Sterne, nur Erwachsene (ab 16)",
+   "Halbpension buchbar (4-Gänge-Wahlmenü)",
    "Privatstrand",
    "Frühstücksbuffet",
-   "Pool",
-   "34 Zimmer"
+   "Pool"
   ],
   "url": "https://www.charmingsardinia.com/sardinien/grand-relais-dei-nuraghi",
   "score": 9,
@@ -299,29 +300,29 @@ const D=[
   "max": 10,
   "rsrc": "icastelli.net",
   "src": "icastelli.net",
-  "eur": "ab 350 € pro Zimmer und Nacht in der Nebensaison (Charming Sardinia). Preis für 11.–18.9.2027 noch prüfen",
+  "eur": "ab 350 € pro Zimmer und Nacht in der Nebensaison, ohne Aufpreis für Halbpension (Charming Sardinia). Preis für 11.–18.9.2027 noch prüfen",
   "lat": 41.1,
   "lng": 9.43,
   "ac": "ja",
   "act": "laut Anbieter vorhanden",
-  "warn": "Strandabstand je nach Quelle 200–500 m. Preis und Verfügbarkeit für 11.–18.9.2027 prüfen. Lage auf der Karte ungefähr."
+  "warn": "Strandabstand je nach Quelle 200–500 m. Halbpension: Abendessen im Voraus reservieren. Preis und Verfügbarkeit für 11.–18.9.2027 prüfen. Lage auf der Karte ungefähr."
  },
  {
   "id": "pelican-beach-resort",
   "name": "The Pelican Beach Resort & Spa",
   "price": null,
   "ort": "Pittulongu (Olbia), Nordosten",
-  "km": null,
-  "kmt": "ca. 20 Min. Fahrt bis Flughafen",
+  "km": 11,
   "top": null,
   "neu": true,
   "view": "Golf von Olbia, Strand direkt vor dem Haus (Pelican Villa)",
   "hl": [
    "4 Sterne, nur Erwachsene",
    "Direkt am Strand",
-   "Frühstücksbuffet kostenlos",
+   "Halbpension buchbar (4-Gänge-Menü)",
+   "Frühstücksbuffet",
    "Spa",
-   "Pool"
+   "8,2 von 10 bei Hotels.com"
   ],
   "url": "https://www.dertour.de/hotel/the-pelican-beach-resort-spa-adults-only-111WvF",
   "score": 4.4,
@@ -334,11 +335,42 @@ const D=[
   "lng": 9.56,
   "ac": "ja",
   "act": "laut Anbieter vorhanden",
-  "warn": "Laut einer Quelle ist der Strand nicht privat und teils belebt. Preis für 11.–18.9.2027 prüfen. Lage auf der Karte ungefähr."
+  "warn": "Liegen und Schirme am Strand nur bei Zimmern der Pelican Villa. Laut einer Quelle ist der Strand nicht privat und teils belebt. Porto Cervo ca. 40 km. Preis für 11.–18.9.2027 prüfen. Lage auf der Karte ungefähr."
+ },
+ {
+  "id": "grand-hotel-resort-ma-ma",
+  "name": "Grand Hotel Resort Ma&Ma",
+  "price": null,
+  "ort": "La Maddalena (Insel), Nordosten",
+  "km": null,
+  "kmt": "ca. 50 km bis Flughafen, inkl. Fähre ab Palau",
+  "top": null,
+  "neu": true,
+  "view": "Panorama über Hafen und Maddalena-Archipel",
+  "hl": [
+   "5 Sterne, nur Erwachsene (ab 14)",
+   "Halbpension buchbar (Abendessen à la carte)",
+   "Frühstücksbuffet",
+   "Spa",
+   "Strand 100–600 m (Punta Tegge)",
+   "Fähre nötig"
+  ],
+  "url": "https://www.alltours.de/hotels/grand-hotel-resort-mama-sardinien-olb198.html",
+  "score": 5.1,
+  "n": 54,
+  "max": 6,
+  "rsrc": "alltours",
+  "src": "alltours",
+  "eur": "noch keine Preise für 11.–18.9.2027 gefunden",
+  "lat": 41.21,
+  "lng": 9.39,
+  "ac": "ja",
+  "act": "laut Anbieter vorhanden",
+  "warn": "Liegt auf der Insel La Maddalena, die Fähre ab Palau ist nötig. Strandabstand je nach Quelle 100–600 m. Ein Testbericht meint, die Zimmer erreichen keine 5 Sterne. Preis für 11.–18.9.2027 prüfen. Lage auf der Karte ungefähr."
  }
 ];const B=10000; // Unterkünfte hier eintragen; price:null = Preis noch offen; B = Budget in EUR
 // Gemeinsamer Speicher (Firebase Realtime Database). Leer = Sterne nur auf diesem Gerät.
-const DB="https://sardinien-ferienreise-2027-default-rtdb.europe-west1.firebasedatabase.app"; // Adresse der eigenen Firebase Realtime Database eintragen, z. B. "https://sardinien-2027-default-rtdb.europe-west1.firebasedatabase.app"
+const DB="https://miatanet1213.github.io/Ferienplaner-Sardinien-2027"; // Adresse der eigenen Firebase Realtime Database eintragen, z. B. "https://sardinien-2027-default-rtdb.europe-west1.firebasedatabase.app"
 const PEOPLE=["Ilona","Diana","Wolfgang","Stefan"];
 let me="";try{me=localStorage.getItem("me")||""}catch(e){}
 let V={};
@@ -373,7 +405,7 @@ const reg=document.getElementById("reg");const nw=document.getElementById("nw");
 [...new Set(D.map(x=>x.ort))].sort().forEach(r=>{const o=document.createElement("option");o.value=o.textContent=r;reg.appendChild(o)});
 const f=n=>"EUR "+Math.round(n).toLocaleString("de-CH");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const SITE="https://github.com/Miatanet1213/Ferienplaner-Sardinien-2027/archiv.html";
+const SITE="https://DEIN-NAME.github.io/sardinien-2027/archiv.html";
 const lg=(d,n)=>`<span class="lg">${d?`<img src="https://icons.duckduckgo.com/ip3/${d}.ico" alt="" loading="lazy" onerror="this.remove()">`:""}${esc(n)}</span>`;
 const lgs=a=>`<div class="lgs">${a.map(p=>lg(p[0],p[1])).join("")}</div>`;
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
