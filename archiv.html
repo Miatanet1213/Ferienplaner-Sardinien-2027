@@ -281,7 +281,7 @@ const D=[
  {
   "id": "grand-relais-dei-nuraghi",
   "name": "Grand Relais dei Nuraghi",
-  "price": null,
+  "price": 5281,
   "ort": "Baia Sardinia (Arzachena), Costa Smeralda",
   "km": 35,
   "top": 1,
@@ -294,18 +294,18 @@ const D=[
    "Frühstücksbuffet",
    "Pool"
   ],
-  "url": "https://www.alltours.de/hotels/grand-relais-die-nuraghi-sardinien-olb170.html",
+  "url": "https://www.booking.com/hotel/it/grand-relais-dei-nuraghi.html?aid=8132308&checkin=2027-09-11&checkout=2027-09-18&no_rooms=2&group_adults=4&label=mcp_rid-42bed965a1c6b2a2",
   "score": 5.4,
   "n": 157,
   "max": 6,
-  "rsrc": "alltours",
-  "src": "alltours",
-  "eur": "ab 350 € pro Zimmer und Nacht in der Nebensaison, ohne Aufpreis für Halbpension (Charming Sardinia). Preis für 11.–18.9.2027 noch prüfen",
+  "rsrc": "Booking.com",
+  "src": "Booking.com",
+  "eur": "EUR 5'281 für 2 Junior Suiten mit Halbpension, 7 Nächte (Booking.com, kostenlos stornierbar bis 3.9.2027). Nicht erstattbar: EUR 4'864. Meerblick-Suiten ab EUR 7'990",
   "lat": 41.1,
   "lng": 9.43,
   "ac": "ja",
   "act": "laut Anbieter vorhanden",
-  "warn": "Strandabstand je nach Quelle 200–500 m. Halbpension: Abendessen im Voraus reservieren. Preis und Verfügbarkeit für 11.–18.9.2027 prüfen. Lage auf der Karte ungefähr."
+  "warn": "Strandabstand je nach Quelle 200–500 m. Preis gilt für 2 Zimmer, 4 Erwachsene, 11.–18.9.2027, inkl. Übernachtungssteuer. Lage auf der Karte ungefähr."
  },
  {
   "id": "pelican-beach-resort",
@@ -330,7 +330,7 @@ const D=[
   "max": 6,
   "rsrc": "alltours",
   "src": "alltours",
-  "eur": "noch keine Preise für 11.–18.9.2027 gefunden",
+  "eur": "bei Booking.com nicht gelistet. Preis für 11.–18.9.2027 und Halbpension beim Hotel oder bei Reiseveranstaltern (alltours, DERTOUR) anfragen",
   "lat": 40.96,
   "lng": 9.56,
   "ac": "ja",
@@ -340,7 +340,7 @@ const D=[
  {
   "id": "grand-hotel-resort-ma-ma",
   "name": "Grand Hotel Resort Ma&Ma",
-  "price": null,
+  "price": 3490,
   "ort": "La Maddalena (Insel), Nordosten",
   "km": null,
   "kmt": "ca. 50 km bis Flughafen, inkl. Fähre ab Palau",
@@ -355,22 +355,22 @@ const D=[
    "Strand 100–600 m (Punta Tegge)",
    "Fähre nötig"
   ],
-  "url": "https://www.alltours.de/hotels/grand-hotel-resort-mama-sardinien-olb198.html",
-  "score": 5.1,
-  "n": 54,
-  "max": 6,
-  "rsrc": "alltours",
-  "src": "alltours",
-  "eur": "noch keine Preise für 11.–18.9.2027 gefunden",
-  "lat": 41.21,
-  "lng": 9.39,
+  "url": "https://www.booking.com/hotel/it/grand-ma-amp-ma-resort.html?aid=8132308&checkin=2027-09-11&checkout=2027-09-18&no_rooms=2&group_adults=4&label=mcp_rid-f645914702c0f705",
+  "score": 8.7,
+  "n": 593,
+  "max": 10,
+  "rsrc": "Booking.com",
+  "src": "Booking.com",
+  "eur": "EUR 3'490 für 2 Classic-Doppelzimmer mit Halbpension, 7 Nächte (Booking.com, kostenlos stornierbar bis 7.9.2027). Deluxe mit Terrasse und Meerblick EUR 3'833",
+  "lat": 41.212658,
+  "lng": 9.387946,
   "ac": "ja",
   "act": "laut Anbieter vorhanden",
-  "warn": "Liegt auf der Insel La Maddalena, die Fähre ab Palau ist nötig. Strandabstand je nach Quelle 100–600 m. Ein Testbericht meint, die Zimmer erreichen keine 5 Sterne. Preis für 11.–18.9.2027 prüfen. Lage auf der Karte ungefähr."
+  "warn": "Liegt auf der Insel La Maddalena, die Fähre ab Palau ist nötig. Strandabstand je nach Quelle 100–600 m. Ein Testbericht meint, die Zimmer erreichen keine 5 Sterne. Preis gilt für 2 Zimmer, 4 Erwachsene, 11.–18.9.2027."
  }
-];const B=10000; // Unterkünfte hier eintragen; price:null = Preis noch offen; B = Budget in EUR
+];const B=0; // B = Budget in EUR (0 = noch offen, dann wird keine Budgetanzeige gezeigt) // Unterkünfte hier eintragen; price:null = Preis noch offen; B = Budget in EUR
 // Gemeinsamer Speicher (Firebase Realtime Database). Leer = Sterne nur auf diesem Gerät.
-const DB="https://sardinien-ferienreise-2027-default-rtdb.europe-west1.firebasedatabase.app"; // Adresse der eigenen Firebase Realtime Database eintragen, z. B. "https://sardinien-2027-default-rtdb.europe-west1.firebasedatabase.app"
+const DB="https://sardinien-ferienreise-2027-default-rtdb.europe-west1.firebasedatabase.app/"; // Adresse der eigenen Firebase Realtime Database eintragen, z. B. "https://sardinien-2027-default-rtdb.europe-west1.firebasedatabase.app"
 const PEOPLE=["Ilona","Diana","Wolfgang","Stefan"];
 let me="";try{me=localStorage.getItem("me")||""}catch(e){}
 let V={};
@@ -419,7 +419,50 @@ const EMPTY_FL='<div class="tc"><h4>Noch keine Flüge eingetragen</h4><div class
 const EMPTY_CARS='<div class="tc"><h4>Noch keine Mietwagen eingetragen</h4><div class="loc">Wenn Flughafen und Flugzeiten feststehen, vergleichen wir hier Angebote.</div><div class="acts"><a class="go" href="https://www.billiger-mietwagen.de/" target="_blank" rel="noopener">Zu billiger-mietwagen.de</a></div></div>';
 // Beispiel für einen Flug:  {id:"fl-1",rec:1,tag:"Empfehlung",out:["LX 1234","10:00","12:00"],back:["LX 1235","13:00","15:00"],air:"Swiss, beide Wege",price:900,url:"https://..."}
 // Beispiel für ein Auto:    {id:"car-1",name:"Fiat 500X",cls:"Kleiner SUV · 5 Sitze",price:600,prov:[["sixt.com","Sixt"]],url:"https://..."}
-const FL=[];
+const FL=[
+ {
+  "id": "fl-zrh-1",
+  "rec": 1,
+  "tag": "Ab Zürich, nonstop",
+  "from": "Zürich",
+  "pax": 2,
+  "out": [
+   "WK 386",
+   "18:55",
+   "20:25"
+  ],
+  "back": [
+   "WK 387",
+   "21:15",
+   "22:50"
+  ],
+  "air": "Edelweiss Air, nonstop beide Wege",
+  "price": 711,
+  "note": "Für 2 Personen, Hin- und Rückflug, ohne Gepäck. Lufthansa via München ist ab EUR 700 etwas günstiger, braucht aber ca. 3,5 Std.",
+  "url": "https://slicktrip.com/flights?key=ZRH%3BOLB%3Beconomy%3B2%3B2027-09-11%3B2027-09-18"
+ },
+ {
+  "id": "fl-dus-1",
+  "rec": 1,
+  "tag": "Ab Düsseldorf, nonstop",
+  "from": "Düsseldorf",
+  "pax": 2,
+  "out": [
+   "DE 1826",
+   "05:50",
+   "07:55"
+  ],
+  "back": [
+   "DE 1827",
+   "08:55",
+   "11:00"
+  ],
+  "air": "Condor, nonstop beide Wege",
+  "price": 682,
+  "note": "Für 2 Personen, Hin- und Rückflug, ohne Gepäck. Sehr früher Hinflug: Ankunft 07:55, Hotel-Check-in vorher klären. Rückflug schon um 08:55. Alternative: Eurowings ab EUR 1'153.",
+  "url": "https://slicktrip.com/flights?key=DUS%3BOLB%3Beconomy%3B2%3B2027-09-11%3B2027-09-18"
+ }
+];
 const CARS=[];
 const SIXT="https://www.sixt.com/";
 function tStars(id){const w=PEOPLE.filter(p=>V[p]&&V[p][id]);return w.length?`<div class="stars">${"⭐".repeat(w.length)} ${w.map(esc).join(", ")}</div>`:""}
@@ -427,13 +470,13 @@ function tFav(id){return `<button class="fav" data-id="${id}" aria-label="Stern 
 function drawTravel(){
  const fe=document.getElementById("flights");if(!fe)return;
  fe.innerHTML=!FL.length?EMPTY_FL:FL.map(o=>`<div class="tc rv${o.rec?" rec":""}" id="${o.id}">${o.tag?`<span class="badge${o.alt?" alt":""}">${o.tag}</span>`:""}
- <div class="t"><h4>${esc(o.air)}</h4>${tFav(o.id)}</div>${lgs([/Swiss/.test(o.air)&&["swiss.com","Swiss"],/Edelweiss/.test(o.air)&&["flyedelweiss.com","Edelweiss"],/Vueling/.test(o.air)&&["vueling.com","Vueling"],["kiwi.com","über Kiwi.com"]].filter(Boolean))}${tStars(o.id)}
+ <div class="t"><h4>${esc(o.air)}</h4>${tFav(o.id)}</div>${lgs([/Swiss/.test(o.air)&&["swiss.com","Swiss"],/Edelweiss/.test(o.air)&&["flyedelweiss.com","Edelweiss"],/Condor/.test(o.air)&&["condor.com","Condor"],/Vueling/.test(o.air)&&["vueling.com","Vueling"],["kiwi.com","über Kiwi.com"]].filter(Boolean))}${tStars(o.id)}
  <div class="tl"><b>Hin</b> Sa 11.9. · ${o.out[1]} ${o.from||AP_FROM} → ${o.out[2]} ${AP_TO} · ${o.out[0]}</div>
  <div class="tl"><b>Rück</b> Sa 18.9. · ${o.back[1]} ${AP_TO} → ${o.back[2]} ${o.from||AP_FROM} · ${o.back[0]}</div>
- <div class="price">ca. ${f(o.price)} <span class="pp">für 4 Personen · ca. ${f(o.price/4)} pro Person</span></div>
+ <div class="price">ca. ${f(o.price)} <span class="pp">für ${o.pax||2} Personen · ca. ${f(o.price/(o.pax||2))} pro Person</span></div>
  ${o.note?`<div class="loc">${esc(o.note)}</div>`:""}
  <div class="acts"><a class="go" href="${o.url}" target="_blank" rel="noopener">Zum Angebot</a>
- <a class="go wa" href="${waT(`✈️ Flug ${o.air}\nHin Sa 11.9. ${o.out[1]} ${o.from||AP_FROM} → ${o.out[2]} ${AP_TO} (${o.out[0]})\nRück Sa 18.9. ${o.back[1]} ${AP_TO} → ${o.back[2]} ${o.from||AP_FROM} (${o.back[0]})\n💰 ca. ${f(o.price)} für 4 Personen\n👉 ${SITE}#${o.id}`)}" target="_blank" rel="noopener">💬 In WhatsApp diskutieren</a></div></div>`).join("");
+ <a class="go wa" href="${waT(`✈️ Flug ${o.air}\nHin Sa 11.9. ${o.out[1]} ${o.from||AP_FROM} → ${o.out[2]} ${AP_TO} (${o.out[0]})\nRück Sa 18.9. ${o.back[1]} ${AP_TO} → ${o.back[2]} ${o.from||AP_FROM} (${o.back[0]})\n💰 ca. ${f(o.price)} für ${o.pax||2} Personen\n👉 ${SITE}#${o.id}`)}" target="_blank" rel="noopener">💬 In WhatsApp diskutieren</a></div></div>`).join("");
  document.getElementById("cars").innerHTML=!CARS.length?EMPTY_CARS:CARS.map(o=>`<div class="tc rv${o.rec?" rec":""}" id="${o.id}">${o.img?`<div class="cimg"><img src="${o.img}" alt="${esc(o.name)}" loading="lazy" onerror="this.parentNode.remove()"></div>`:""}${o.tag?`<span class="badge${o.alt?" alt":""}">${o.tag}</span>`:""}
  <div class="t"><h4>${esc(o.name)} <span class="pp">oder ähnlich</span></h4>${tFav(o.id)}</div>${tStars(o.id)}
  ${lgs(o.prov||[])}${o.rv?`<div class="rvb ${o.rv[0]>=4?"good":o.rv[0]>=3.5?"mid":"bad"}">${o.rv[0]>=4?"👍":o.rv[0]>=3.5?"➖":"⚠️"} <b>${esc(o.rv[3])} ${String(o.rv[0].toFixed(1)).replace(".",",")}/5</b> · ${o.rv[1]} Bewertungen · ${esc(o.rv[2])}</div>`:""}<div class="loc">${o.bm?esc(o.cls):esc(o.cls)+" · Automatik"}</div>
@@ -458,8 +501,8 @@ function draw(){drawTravel();
  <div class="rt">${x.score?`👍 <b>${String(x.score).replace(".",",")} von ${x.max}</b> · ${x.n} ${x.n==1?"Bewertung":"Bewertungen"} auf ${esc(x.rsrc)}`:`👍 Noch keine Bewertungen auf ${esc(x.rsrc)}`}</div>
  ${x.warn?`<div class="warn">⚠️ ${esc(x.warn)}</div>`:""}
  <div class="ac ac-${x.ac}">❄️ Klimaanlage: ${x.ac=="ja"?"Ja":x.ac=="gebuehr"?"Ja, gegen Gebühr":"Unklar"} · ${esc(x.act)}</div>
- ${x.price==null?"":`<div class="meter" title="Anteil am Budget"><i style="width:${Math.min(100,x.price/B*100)}%"></i></div>`}
- <div class="loc">${x.price==null?"":Math.round(x.price/B*100)+"% vom Budget"}${x.sz?` · 🛏 ${x.sz} Schlafzimmer`:""}${x.bz?` · 🚿 ${x.bz} Bad`:""}</div>
+ ${x.price==null||!B?"":`<div class="meter" title="Anteil am Budget"><i style="width:${Math.min(100,x.price/B*100)}%"></i></div>`}
+ <div class="loc">${x.price==null||!B?"":Math.round(x.price/B*100)+"% vom Budget"}${x.sz?` · 🛏 ${x.sz} Schlafzimmer`:""}${x.bz?` · 🚿 ${x.bz} Bad`:""}</div>
  <div class="tags">${x.hl.map(h=>`<span>${esc(h)}</span>`).join("")}</div>
  <div class="acts"><a class="go" href="${esc(x.url)}" target="_blank" rel="noopener">Zum Angebot</a><a class="go wa" href="${wa(x)}" target="_blank" rel="noopener">💬 In WhatsApp diskutieren</a></div></div></article>`).join("")||"<p>Keine Unterkünfte gefunden.</p>";
  document.querySelectorAll(".fav").forEach(b=>b.onclick=()=>toggle(b.dataset.id));
@@ -481,7 +524,7 @@ function drawMap(){
  mapPending=false;mapKey=key;
  if(window.MAP)MAP.layer.clearLayers();
  const leg=[];
- ord.forEach((i,k)=>{const x=D[i];const col=x.price>B?"over":x.top?"top":"";const w=who(x);
+ ord.forEach((i,k)=>{const x=D[i];const col=B&&x.price>B?"over":x.top?"top":"";const w=who(x);
   if(window.addMarker&&x.lat)addMarker(x,i,k,col);
   leg.push(`<a href="#h${i}" onclick="goHouse(${i});return false"><span class="num ${col}">${k+1}</span><span><b>${esc(x.name)}</b>${x.neu?` <span class="new">Neu</span>`:""}<br><small>${esc(x.ort)}</small>${w.length?`<br><span class="lst">${"⭐".repeat(w.length)} ${w.map(esc).join(", ")}</span>`:""}</span><span class="lp">${x.price==null?"":f(x.price)}</span></a>`);
  });
