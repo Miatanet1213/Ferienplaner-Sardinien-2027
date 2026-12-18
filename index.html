@@ -300,26 +300,26 @@ document.addEventListener("DOMContentLoaded",scan);
 </div>
 <div class="notes">
 <div class="note upd"><h3>Updates</h3><ul class="ul">
-<li><time>14.12.2026</time><span>Neu für Sardinien (11.–18. September 2027, 4 Personen): Countdown, Wetter, Ideen-Karte, Tagesplan mit Kochplan und Einkaufsliste, Ferien-Tagebuch. Häuser, Flüge und Mietwagen sammeln wir auf der Seite <a href="archiv.html">Haus-Auswahl</a>.</span></li>
+<li><time>19.12.2026</time><span>Jetzt für ein Hotel statt ein Ferienhaus: Der Kochplan ist entfernt, der Tagesplan hält nur noch fest, was wir vorhaben. Hotels, Flüge und Mietwagen sammeln wir auf der Seite <a href="archiv.html">Hotel-Auswahl</a>.</span></li><li><time>14.12.2026</time><span>Neu für Sardinien (11.–18. September 2027, 4 Personen): Countdown, Wetter, Ideen-Karte, Tagesplan und Einkaufsliste, Ferien-Tagebuch.</span></li>
 </ul></div>
 <div class="note act"><h3>Was ist neu bei den anderen?</h3><ul class="ul" id="feed"><li class="mu">Wird geladen …</li></ul></div>
 </div>
 </section>
 
 <section class="sect rv" id="haus"><p class="kicker">Unser Zuhause</p><h2 class="sec">Die Unterkunft</h2>
-<p class="lead">Wir haben noch nichts gebucht. Gesucht ist ein Hotel nur für Erwachsene mit mindestens 4 Sternen, Frühstück und Halbpension, Meerzugang und sehr guten Bewertungen. Auf der Seite Haus-Auswahl sammeln und bewerten wir die Kandidaten. Sobald es feststeht, tragen wir hier Adresse, Check-in und Kontakt ein.</p>
+<p class="lead">Wir haben noch nichts gebucht. Gesucht ist ein Hotel nur für Erwachsene mit mindestens 4 Sternen, Frühstück und Halbpension, Meerzugang und sehr guten Bewertungen. Auf der Seite Hotel-Auswahl sammeln und bewerten wir die Kandidaten. Sobald es feststeht, tragen wir hier Adresse, Check-in und Kontakt ein.</p>
 <div class="grid2">
 <div class="card"><h3 style="margin-top:0">Das Wichtigste</h3><dl class="kv">
 <dt>Anreise</dt><dd>Sa 11. September 2027 · Check-in ab <span class="todo">noch offen</span></dd>
 <dt>Abreise</dt><dd>Sa 18. September 2027 · Check-out bis <span class="todo">noch offen</span></dd>
 <dt>Adresse</dt><dd><span class="todo">kommt mit der Buchung</span></dd>
-<dt>Schlüssel</dt><dd><span class="todo">noch offen</span></dd>
-<dt>Kontakt</dt><dd>Vermieter · Notfallnummer <span class="todo">noch offen</span></dd>
+<dt>Buchungsnummer</dt><dd><span class="todo">kommt mit der Buchung</span></dd>
+<dt>Kontakt</dt><dd>Rezeption · Telefonnummer <span class="todo">noch offen</span></dd>
 <dt>WLAN</dt><dd>Das Passwort bitte nicht hier eintragen, weil die Seite öffentlich erreichbar sein kann.</dd>
-<dt>Kaution</dt><dd><span class="todo">in den Buchungsunterlagen prüfen</span></dd>
-<dt>Touristensteuer</dt><dd><span class="todo">beim Vermieter nachfragen</span></dd>
+<dt>Verpflegung</dt><dd>Frühstück oder Halbpension · Essenszeiten <span class="todo">noch offen</span></dd>
+<dt>Touristensteuer</dt><dd><span class="todo">in den Buchungsunterlagen prüfen</span></dd>
 </dl>
-<div class="btns"><a class="go" href="archiv.html">Zur Haus-Auswahl</a></div></div>
+<div class="btns"><a class="go" href="archiv.html">Zur Hotel-Auswahl</a></div></div>
 <div class="card"><h3 style="margin-top:0">Lage</h3><div id="hmap"></div><p class="sm mu">Platzhalter an der Costa Smeralda (Porto Cervo). Sobald die Unterkunft feststeht, setzen wir hier die ungefähre Lage.</p></div>
 </div></section>
 
@@ -337,7 +337,7 @@ document.addEventListener("DOMContentLoaded",scan);
 </section>
 
 <section class="sect rv" id="ideen"><p class="kicker">Was wir machen könnten</p><h2 class="sec">Ideen</h2>
-<p class="lead">Strände, Märkte, Ausflüge und Restaurants. Alle können Ideen eintragen und mit ☆ einen Stern geben. Die beliebtesten stehen oben. Entfernungen sind Luftlinie ab unserem Haus.</p>
+<p class="lead">Strände, Märkte, Ausflüge und Restaurants. Alle können Ideen eintragen und mit ☆ einen Stern geben. Die beliebtesten stehen oben. Entfernungen sind Luftlinie ab unserem Hotel.</p>
 <div class="flt" id="iflt"></div>
 <div class="isplit"><aside class="mapcol"><div id="imap" role="region" aria-label="Karte mit allen Ideen"></div></aside>
 <div><div class="ilist" id="ilist"></div>
@@ -354,7 +354,7 @@ document.addEventListener("DOMContentLoaded",scan);
 </section>
 
 <section class="sect rv" id="plan"><p class="kicker">Tag für Tag</p><h2 class="sec">Ferienplan</h2>
-<p class="lead">Pro Tag: was wir vorhaben und wer kocht. Alles wird für alle gespeichert, sobald ihr ein Feld verlasst.</p>
+<p class="lead">Pro Tag: was wir vorhaben. Alles wird für alle gespeichert, sobald ihr ein Feld verlasst.</p>
 <div class="pl" id="days"></div>
 <h3>🛒 Einkaufsliste</h3>
 <div class="card"><div class="shopadd"><input id="sh-n" maxlength="80" placeholder="z. B. Olivenöl, Wassermelone, Rosé"><button class="pbtn" id="sh-go" type="button">Dazu</button></div>
@@ -375,12 +375,12 @@ document.addEventListener("DOMContentLoaded",scan);
 <div id="diary" style="margin-top:18px"></div>
 </section>
 
-<section class="sect rv"><a class="card archv" href="archiv.html"><span style="font-size:2rem">📦</span><span><b>Haus-Auswahl</b><br><span class="mu sm">Hier sammeln und bewerten wir Ferienhäuser, Flüge und Mietwagen, mit Karte und Sternen.</span></span></a></section>
+<section class="sect rv"><a class="card archv" href="archiv.html"><span style="font-size:2rem">📦</span><span><b>Hotel-Auswahl</b><br><span class="mu sm">Hier sammeln und bewerten wir Hotels, Flüge und Mietwagen, mit Karte und Sternen.</span></span></a></section>
 <footer>Wetter: Open-Meteo. Karten: OpenStreetMap. Flug- und Mietwagenpreise sind Richtwerte, vor dem Buchen beim Anbieter prüfen.</footer>
 </div>
 <div class="toast" id="toast"></div>
 <nav class="bnav" aria-label="Bereiche">
-<a href="#haus" data-s="haus"><span>🏡</span>Haus</a>
+<a href="#haus" data-s="haus"><span>🏨</span>Hotel</a>
 <a href="#anreise" data-s="anreise"><span>✈️</span>Anreise</a>
 <a href="#ideen" data-s="ideen"><span>📍</span>Ideen</a>
 <a href="#plan" data-s="plan"><span>📅</span>Plan</a>
@@ -389,10 +389,10 @@ document.addEventListener("DOMContentLoaded",scan);
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 // ===== Grundlagen =====
-const DB="https://sardinien-ferienreise-2027-default-rtdb.europe-west1.firebasedatabase.app"; // Adresse der eigenen Firebase Realtime Database eintragen, z. B. "https://sardinien-2027-default-rtdb.europe-west1.firebasedatabase.app"
+const DB="https://sardinien-ferienreise-2027-default-rtdb.europe-west1.firebasedatabase.app";
 const PEOPLE=["Ilona","Diana","Wolfgang","Stefan"];
-const SITE="https://DEIN-NAME.github.io/sardinien-2027/";
-const HOME=[41.13,9.5]; // Platzhalter Costa Smeralda (Porto Cervo), später durch die Lage des Hauses ersetzen
+const SITE="https://miatanet1213.github.io/Ferienplaner-Sardinien-2027/";
+const HOME=[41.13,9.5]; // Platzhalter Costa Smeralda (Porto Cervo), später durch die Lage des Hotels ersetzen
 const T0=new Date("2027-09-11T12:00:00+02:00"),T1=new Date("2027-09-18T12:00:00+02:00"); // Uhrzeiten später an die Flüge anpassen
 const DAYS=[];for(let i=0;i<=7;i++){const d=new Date(Date.UTC(2027,8,11+i));DAYS.push(d.toISOString().slice(0,10))}
 const WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
@@ -489,7 +489,7 @@ function drawFlt(){document.getElementById("iflt").innerHTML=[["","Alle"]].conca
  document.querySelectorAll("#iflt button").forEach(b=>b.onclick=()=>{cat=b.dataset.k;drawFlt();drawIdeas()})}
 function drawIdeas(){const L=sortedIdeas();
  document.getElementById("ilist").innerHTML=L.map(x=>`<div class="card ic" id="${esc(x.id)}"><div class="t"><h4>${K[x.k][0]} ${esc(x.n)}</h4>${tFav(x.id)}</div>
- <div class="mu sm">${K[x.k][1]}${x.km!=null?` · ca. ${Math.round(x.km)} km vom Haus`:""}${x.w?` · eingetragen von ${esc(x.w)}`:""}</div>${tStars(x.id)}
+ <div class="mu sm">${K[x.k][1]}${x.km!=null?` · ca. ${Math.round(x.km)} km vom Hotel`:""}${x.w?` · eingetragen von ${esc(x.w)}`:""}</div>${tStars(x.id)}
  ${x.d?`<div class="sm">${esc(x.d)}</div>`:""}
  <div class="lnk">${x.lat!=null?`<a href="https://www.google.com/maps/dir/?api=1&origin=${HOME[0]},${HOME[1]}&destination=${x.lat},${x.lng}" target="_blank" rel="noopener">🧭 Route</a><button data-show="${esc(x.id)}">🗺 Karte</button>`:""}${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">🔗 Mehr</a>`:""}<a href="${waT(`${K[x.k][0]} ${x.n}\n${x.d||""}\n👉 ${SITE}#${x.id}`)}" target="_blank" rel="noopener">💬 WhatsApp</a>${x.key&&x.w==me?`<button data-del="${esc(x.key)}">🗑 Entfernen</button>`:""}</div></div>`).join("")||'<p class="mu">Noch keine Ideen in dieser Kategorie.</p>';
  document.querySelectorAll("#ilist [data-show]").forEach(b=>b.onclick=()=>showIdea(b.dataset.show));
@@ -498,9 +498,9 @@ function drawIdeas(){const L=sortedIdeas();
 let IM=null,ILayer=null,IMarks={},PickM=null;
 function initMaps(){try{
  const hm=L.map("hmap",{scrollWheelZoom:false}).setView(HOME,10);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(hm);
- L.marker(HOME,{icon:L.divIcon({className:"",html:'<div class="emo">🏡</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(hm).bindTooltip("Platzhalter, Haus noch offen");
+ L.marker(HOME,{icon:L.divIcon({className:"",html:'<div class="emo">🏡</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(hm).bindTooltip("Platzhalter, Hotel noch offen");
  IM=L.map("imap",{scrollWheelZoom:false}).setView([41.0,9.3],9);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(IM);
- L.marker(HOME,{icon:L.divIcon({className:"",html:'<div class="emo" style="font-size:2rem">🏡</div>',iconSize:[34,34],iconAnchor:[17,17]}),zIndexOffset:1000}).addTo(IM).bindTooltip("Haus (Platzhalter)");
+ L.marker(HOME,{icon:L.divIcon({className:"",html:'<div class="emo" style="font-size:2rem">🏡</div>',iconSize:[34,34],iconAnchor:[17,17]}),zIndexOffset:1000}).addTo(IM).bindTooltip("Hotel (Platzhalter)");
  ILayer=L.layerGroup().addTo(IM);
  IM.on("click",e=>{if(!picking)return;setPick(e.latlng.lat,e.latlng.lng,"auf der Karte gewählt")});
  if(window.ResizeObserver){new ResizeObserver(()=>IM.invalidateSize()).observe(document.getElementById("imap"));new ResizeObserver(()=>hm.invalidateSize()).observe(document.getElementById("hmap"))}
@@ -508,12 +508,12 @@ function initMaps(){try{
 let imKey="",imFit=0;
 function drawIMap(L0){if(!IM)return;const key=L0.map(x=>x.id+x.s).join("|");if(key==imKey)return;imKey=key;ILayer.clearLayers();IMarks={};
  L0.filter(x=>x.lat!=null).forEach(x=>{IMarks[x.id]=L.marker([x.lat,x.lng],{icon:L.divIcon({className:"",html:`<div class="emo">${K[x.k][0]}</div>`,iconSize:[28,28],iconAnchor:[14,14]}),title:x.n}).addTo(ILayer)
-  .bindPopup(()=>`<div class="pop"><b>${esc(x.n)}</b><br>${K[x.k][1]} · ca. ${Math.round(x.km)} km vom Haus${who(x.id).length?`<br>⭐ ${who(x.id).map(esc).join(", ")}`:""}<br><a href="#${esc(x.id)}" onclick="jumpIdea('${esc(x.id)}');return false">Zur Idee ↓</a></div>`)});
+  .bindPopup(()=>`<div class="pop"><b>${esc(x.n)}</b><br>${K[x.k][1]} · ca. ${Math.round(x.km)} km vom Hotel${who(x.id).length?`<br>⭐ ${who(x.id).map(esc).join(", ")}`:""}<br><a href="#${esc(x.id)}" onclick="jumpIdea('${esc(x.id)}');return false">Zur Idee ↓</a></div>`)});
  if(!imFit){const pts=L0.filter(x=>x.lat!=null).map(x=>[x.lat,x.lng]).concat([HOME]);IM.invalidateSize();IM.fitBounds(pts,{padding:[30,30],maxZoom:11});imFit=1}}
 function showIdea(id){const m=IMarks[id];if(!m)return;document.getElementById("imap").scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>{IM.setView(m.getLatLng(),12);m.openPopup()},400)}
 function jumpIdea(id){const el=document.getElementById(id);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("hi");setTimeout(()=>el.classList.remove("hi"),2200)}
 function setPick(lat,lng,how){pick=[+lat.toFixed(5),+lng.toFixed(5)];picking=false;document.getElementById("ideen").classList.remove("pickon");
- if(PickM)PickM.remove();PickM=L.marker(pick).addTo(IM);document.getElementById("in-pos").textContent=`📍 Ort ${how}, ca. ${Math.round(km(HOME,pick))} km vom Haus.`}
+ if(PickM)PickM.remove();PickM=L.marker(pick).addTo(IM);document.getElementById("in-pos").textContent=`📍 Ort ${how}, ca. ${Math.round(km(HOME,pick))} km vom Hotel.`}
 document.getElementById("in-k").innerHTML=Object.entries(K).map(([k,v])=>`<option value="${k}">${v[0]} ${v[1]}</option>`).join("");
 document.getElementById("in-p").onclick=()=>{picking=true;document.getElementById("ideen").classList.add("pickon");document.getElementById("imap").scrollIntoView({behavior:"smooth",block:"center"});toast("Jetzt auf der Karte auf den Ort tippen.")};
 document.getElementById("in-s").onclick=async()=>{const q=document.getElementById("in-q").value.trim()||document.getElementById("in-n").value.trim();if(!q)return;
@@ -533,19 +533,18 @@ async function toggle(id){if(!needMe())return;V[me]=V[me]||{};const on=!V[me][id
 
 // ===== Plan, Kochen, Einkauf =====
 const MK={}; // Markttage nach Wochentag (0=So ... 6=Sa), z. B. {3:"Ort A, Ort B"}
-const COOK=["","Ilona","Diana","Wolfgang","Stefan","Alle zusammen","Grillabend","Restaurant"];
+const COOK=[]; // Kochplan entfällt im Hotel
 function buildDays(){document.getElementById("days").innerHTML=DAYS.map((d,i)=>{const wd=new Date(d+"T12:00:00Z").getUTCDay();
- const hint=i==0?"✈️ Anreise: Flug, Mietwagen abholen, Einkauf für den ersten Abend.":i==DAYS.length-1?"✈️ Abreise: Haus abgeben, Auto zurückgeben, Flug.":"";
+ const hint=i==0?"✈️ Anreise: Flug, Mietwagen abholen, Check-in im Hotel.":i==DAYS.length-1?"✈️ Abreise: Check-out im Hotel, Auto zurückgeben, Flug.":"";
  return `<div class="card day" id="d-${d}"><h4>${dLabel(d)} ${i==0||i==DAYS.length-1?"":`<span class="mu sm">Tag ${i+1}</span>`}</h4>${hint?`<div class="sm">${hint}</div>`:""}${MK[wd]&&i>0&&i<DAYS.length-1?`<div class="mk">🧺 Markt heute: ${MK[wd]}</div>`:""}
  <textarea data-d="${d}" data-f="p" maxlength="500" placeholder="Was machen wir?"></textarea>
- <div class="row"><select data-d="${d}" data-f="k" aria-label="Wer kocht?">${COOK.map(c=>`<option value="${c}">${c?"🍳 "+c:"🍳 Wer kocht?"}</option>`).join("")}</select>
- <select data-add="${d}" aria-label="Idee einplanen"><option value="">➕ Idee einplanen</option></select></div><div class="saved" id="sv-${d}"></div></div>`}).join("");
+ <div class="row"><select data-add="${d}" aria-label="Idee einplanen"><option value="">➕ Idee einplanen</option></select></div><div class="saved" id="sv-${d}"></div></div>`}).join("");
  document.querySelectorAll("#days [data-f]").forEach(el=>el.addEventListener("change",()=>saveDay(el.dataset.d)));
  document.querySelectorAll("#days [data-add]").forEach(el=>el.addEventListener("change",()=>{if(!el.value)return;const ta=document.querySelector(`#days textarea[data-d="${el.dataset.add}"]`);ta.value=(ta.value.trim()?ta.value.trim()+"\n":"")+el.value;el.value="";saveDay(el.dataset.add)}));
  const t=new Date().toISOString().slice(0,10);const td=document.getElementById("d-"+t);if(td)td.classList.add("today")}
 function fillIdeaSelects(){const o='<option value="">➕ Idee einplanen</option>'+allIdeas().map(x=>`<option value="${esc(K[x.k][0]+" "+x.n)}">${esc(K[x.k][0]+" "+x.n)}</option>`).join("");document.querySelectorAll("#days [data-add]").forEach(s=>{if(s.innerHTML!=o&&document.activeElement!==s)s.innerHTML=o})}
-async function saveDay(d){if(!needMe())return;const p=document.querySelector(`#days textarea[data-d="${d}"]`).value.trim(),k=document.querySelector(`#days select[data-d="${d}"]`).value;
- const v={};if(p)v.p=p;if(k)v.k=k;try{await put("plan/"+d,Object.keys(v).length?v:null);PLAN[d]=v;const s=document.getElementById("sv-"+d);s.textContent="✓ gespeichert";setTimeout(()=>s.textContent="",2000)}catch(e){fail()}}
+async function saveDay(d){if(!needMe())return;const p=document.querySelector(`#days textarea[data-d="${d}"]`).value.trim();
+ const v={};if(p)v.p=p;try{await put("plan/"+d,Object.keys(v).length?v:null);PLAN[d]=v;const s=document.getElementById("sv-"+d);s.textContent="✓ gespeichert";setTimeout(()=>s.textContent="",2000)}catch(e){fail()}}
 function drawPlan(){DAYS.forEach(d=>{const v=PLAN[d]||{};const ta=document.querySelector(`#days textarea[data-d="${d}"]`),se=document.querySelector(`#days select[data-d="${d}"]`);
  if(ta&&document.activeElement!==ta&&ta.value!==(v.p||""))ta.value=v.p||"";if(se&&document.activeElement!==se){if(v.k&&!COOK.includes(v.k))se.insertAdjacentHTML("beforeend",`<option>${esc(v.k)}</option>`);se.value=v.k||""}});fillIdeaSelects()}
 function drawShop(){const L0=Object.entries(SHOP).filter(([k,v])=>v&&v.n).sort((a,b)=>(!!a[1].x-!!b[1].x)||((a[1].t||0)-(b[1].t||0)));
