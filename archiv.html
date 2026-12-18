@@ -295,17 +295,18 @@ const D=[
    "Pool"
   ],
   "url": "https://www.booking.com/hotel/it/grand-relais-dei-nuraghi.html?aid=8132308&checkin=2027-09-11&checkout=2027-09-18&no_rooms=2&group_adults=4&label=mcp_rid-42bed965a1c6b2a2",
-  "score": 5.4,
-  "n": 157,
-  "max": 6,
+  "score": 8.8,
+  "n": 121,
+  "max": 10,
   "rsrc": "Booking.com",
   "src": "Booking.com",
   "eur": "EUR 5'281 für 2 Junior Suiten mit Halbpension, 7 Nächte (Booking.com, kostenlos stornierbar bis 3.9.2027). Nicht erstattbar: EUR 4'864. Meerblick-Suiten ab EUR 7'990",
-  "lat": 41.1,
-  "lng": 9.43,
+  "lat": 41.139377,
+  "lng": 9.469091,
   "ac": "ja",
   "act": "laut Anbieter vorhanden",
-  "warn": "Strandabstand je nach Quelle 200–500 m. Preis gilt für 2 Zimmer, 4 Erwachsene, 11.–18.9.2027, inkl. Übernachtungssteuer. Lage auf der Karte ungefähr."
+  "warn": "Strandabstand je nach Quelle 200–500 m. Preis gilt für 2 Zimmer, 4 Erwachsene, 11.–18.9.2027, inkl. Übernachtungssteuer.",
+  "img": "https://q-xx.bstatic.com/xdata/images/hotel/max500/218936145.jpg?k=2cbf1aa7dd0142b61b15477a5cd1db42a1c256c607f6c907b1d82e7278eaa562&o=&a=8132308"
  },
  {
   "id": "pelican-beach-resort",
@@ -315,18 +316,17 @@ const D=[
   "km": 11,
   "top": null,
   "neu": true,
-  "view": "Golf von Olbia, Strand direkt vor dem Haus (Pelican Villa)",
+  "view": "Golf von Olbia, kleiner Sand-/Kiesstrand über wenige Stufen",
   "hl": [
    "4 Sterne, nur Erwachsene",
    "Direkt am Strand",
-   "Halbpension buchbar (4-Gänge-Menü)",
    "Frühstücksbuffet",
    "Spa",
    "8,2 von 10 bei Hotels.com"
   ],
   "url": "https://www.dertour.de/hotel/the-pelican-beach-resort-spa-adults-only-111WvF",
-  "score": 4.4,
-  "n": 82,
+  "score": 4.0,
+  "n": 84,
   "max": 6,
   "rsrc": "alltours",
   "src": "alltours",
@@ -335,7 +335,8 @@ const D=[
   "lng": 9.56,
   "ac": "ja",
   "act": "laut Anbieter vorhanden",
-  "warn": "Liegen und Schirme am Strand nur bei Zimmern der Pelican Villa. Laut einer Quelle ist der Strand nicht privat und teils belebt. Porto Cervo ca. 40 km. Preis für 11.–18.9.2027 prüfen. Lage auf der Karte ungefähr."
+  "warn": "Bei alltours nur 4 von 6 Punkten und 59 % Weiterempfehlung. Halbpension laut Eurowings Holidays buchbar, bei alltours Verpflegung nur gegen Gebühr: beim Hotel klären. Liegen am Strand kosten extra. Lage auf der Karte ungefähr.",
+  "img": "https://images.alltours.de/hotels/415x311/OLB02915.jpg"
  },
  {
   "id": "grand-hotel-resort-ma-ma",
@@ -366,7 +367,8 @@ const D=[
   "lng": 9.387946,
   "ac": "ja",
   "act": "laut Anbieter vorhanden",
-  "warn": "Liegt auf der Insel La Maddalena, die Fähre ab Palau ist nötig. Strandabstand je nach Quelle 100–600 m. Ein Testbericht meint, die Zimmer erreichen keine 5 Sterne. Preis gilt für 2 Zimmer, 4 Erwachsene, 11.–18.9.2027."
+  "warn": "Liegt auf der Insel La Maddalena, die Fähre ab Palau ist nötig. Strandabstand je nach Quelle 100–600 m. Ein Testbericht meint, die Zimmer erreichen keine 5 Sterne. Preis gilt für 2 Zimmer, 4 Erwachsene, 11.–18.9.2027.",
+  "img": "https://q-xx.bstatic.com/xdata/images/hotel/max500/704771664.jpg?k=80ff326907df34b84189488ea2ba3527dca47ba9f6ae13c3636c6e52bd9e57ca&o=&a=8132308"
  }
 ];const B=0; // B = Budget in EUR (0 = noch offen, dann wird keine Budgetanzeige gezeigt) // Unterkünfte hier eintragen; price:null = Preis noch offen; B = Budget in EUR
 // Gemeinsamer Speicher (Firebase Realtime Database). Leer = Sterne nur auf diesem Gerät.
@@ -405,7 +407,7 @@ const reg=document.getElementById("reg");const nw=document.getElementById("nw");
 [...new Set(D.map(x=>x.ort))].sort().forEach(r=>{const o=document.createElement("option");o.value=o.textContent=r;reg.appendChild(o)});
 const f=n=>"EUR "+Math.round(n).toLocaleString("de-CH");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const SITE="https://miatanet1213.github.io/Ferienplaner-Sardinien-2027";
+const SITE="https://miatanet1213.github.io/Ferienplaner-Sardinien-2027/archiv.html";
 const lg=(d,n)=>`<span class="lg">${d?`<img src="https://icons.duckduckgo.com/ip3/${d}.ico" alt="" loading="lazy" onerror="this.remove()">`:""}${esc(n)}</span>`;
 const lgs=a=>`<div class="lgs">${a.map(p=>lg(p[0],p[1])).join("")}</div>`;
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
